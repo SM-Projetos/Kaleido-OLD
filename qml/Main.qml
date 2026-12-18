@@ -11,15 +11,31 @@ Window {
     minimumHeight: 540
     visible: true
     title: qsTr("Kaleido Player")
-    color: "#090812"
+    color: "#000000"
     flags: Qt.Window | Qt.FramelessWindowHint
 
-    SpectrumVisualizer {
-        anchors.fill: parent
-        magnitudes: AudioEngine.spectrum
+    // Keep the visual composition at 16:9 inside the available window area.
+    // On ultrawide displays, the unused horizontal space remains black.
+    Item {
+        id: visualCanvas
+
+        width: Math.min(root.width, root.height * 16 / 9)
+        height: Math.min(root.height, root.width * 9 / 16)
+        anchors.centerIn: parent
+
+        Rectangle {
+            anchors.fill: parent
+            color: "#090812"
+        }
+
+        SpectrumVisualizer {
+            anchors.fill: parent
+            magnitudes: AudioEngine.spectrum
+        }
     }
 
     // Keyboard handling belongs to an Item, not the Window object.
+    // Keep it over the full window so the shortcuts work regardless of canvas size.
     Item {
         anchors.fill: parent
         focus: true
@@ -38,6 +54,7 @@ Window {
         }
     }
 
+    // Drag-and-drop remains available across the entire window.
     DropArea {
         anchors.fill: parent
         onDropped: function(drop) {
@@ -47,7 +64,4 @@ Window {
             }
         }
     }
-
-    // Window remains undecorated. A strict 16:9 resize policy depends on the compositor
-    // and is intentionally not claimed until verified on KDE Plasma Wayland and X11.
 }
