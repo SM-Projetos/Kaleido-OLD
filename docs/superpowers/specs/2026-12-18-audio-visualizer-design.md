@@ -1,7 +1,7 @@
 # Projeto de áudio e visualização — Kaleido Player
 
 **Data:** 2026-12-18  
-**Estado:** aprovado em conversa; documentação técnica para revisão antes da implementação.
+**Estado:** aprovado; implementação inicial concluída e validada por CI remoto. Testes reais de reprodução e comportamento no desktop ainda pendentes.
 
 ## Objetivo
 
