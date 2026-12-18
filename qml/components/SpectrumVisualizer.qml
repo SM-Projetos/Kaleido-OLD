@@ -1,0 +1,27 @@
+import QtQuick
+
+Item {
+    id: root
+
+    property var magnitudes: []
+    property int bandCount: 48
+
+    Row {
+        anchors.fill: parent
+        anchors.margins: parent.width * 0.035
+        spacing: width * 0.004
+
+        Repeater {
+            model: root.bandCount
+
+            Rectangle {
+                width: (parent.width - (root.bandCount - 1) * parent.spacing) / root.bandCount
+                height: Math.max(2, (root.magnitudes[index] || 0) * parent.height * 0.92)
+                anchors.bottom: parent.bottom
+                radius: width * 0.45
+                color: "#a78bfa"
+                opacity: 0.45 + 0.55 * (root.magnitudes[index] || 0)
+            }
+        }
+    }
+}
