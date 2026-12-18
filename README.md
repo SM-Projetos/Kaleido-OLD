@@ -10,7 +10,7 @@ Kaleido is a minimalist, audio-reactive visualizer for creating music videos fro
 - Drop another file to replace the current track.
 - Analyze decoded audio samples using a radix-2 FFT and Hann window.
 - Render 48 logarithmically spaced frequency bands in Qt Quick.
-- Frameless application window with a centered 16:9 visual canvas; unused space around it remains black.
+- Frameless window, initially sized to Full HD 1920×1080 (16:9).
 - Invisible keyboard shortcuts:
   - **Space** — toggle playback and pause.
   - **Right Arrow** — seek forward 5 seconds.
@@ -64,7 +64,7 @@ The GitHub Actions workflow provides an Ubuntu-based build and test environment.
 ## Design constraints and known limitations
 
 - The application is intended to display only the audio visualization.
-- The visual composition is kept at 16:9 inside the window. On ultrawide displays, black side bars preserve the composition without stretching it; on other aspect ratios, unused space may appear on the sides or top and bottom.
+- The initial window size is 1920×1080 (16:9). The desktop window manager may resize or maximize it to the available screen dimensions when the user requests that behavior.
 - Audio playback and decoding depend on Qt Multimedia's configured backend and available codecs.
 - Initial desktop testing has been performed on CachyOS; broader KDE Plasma Wayland/X11 behavior and other Linux environments still require validation.
 - Video recording is expected to be performed by external capture software; built-in recording is not part of the current scope.
