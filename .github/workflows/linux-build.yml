@@ -21,7 +21,7 @@ jobs:
           version: '6.8.3'
           host: linux
           target: desktop
-          modules: qtmultimedia qtdeclarative
+          modules: qtmultimedia
           cache: true
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
