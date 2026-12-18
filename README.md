@@ -2,7 +2,7 @@
 
 Kaleido is a minimalist, audio-reactive visualizer for creating music videos from local audio files. It is designed to be captured by external recording software: the application window shows the visualization only, without conventional media-player controls or track metadata.
 
-> **Development status:** early development. The current implementation has been reconstructed from the approved design and implementation branch. Automated CI and real playback still need to be verified on the new repository and on a Linux desktop.
+> **Development status:** early development. The current code builds and its automated unit tests pass in the Ubuntu 24.04 CI environment. The CI also smoke-tests QML startup. Real audio playback, supported codecs, and desktop behavior still require validation on a Linux desktop, including CachyOS/KDE Plasma.
 
 ## Features
 
