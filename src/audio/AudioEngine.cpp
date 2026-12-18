@@ -18,7 +18,18 @@ AudioEngine::AudioEngine(QObject *parent)
     m_player.setAudioOutput(&m_audioOutput);
     m_player.setAudioBufferOutput(&m_bufferOutput);
 
-    connect(&m_player, &QMediaPlayer::playbackStateChanged, this, &AudioEngine::playingChanged);
+    connect(&m_player, &QMediaPlayer::playbackStateChanged, this,
+            [this](QMediaPlayer::PlaybackState state) {
+                emit playingChanged();
+                if (state == QMediaPlayer::StoppedState) {
+                    m_sampleWindow.clear();
+                    if (std::any_of(m_spectrum.cbegin(), m_spectrum.cend(),
+                                    [](float value) { return value != 0.0f; })) {
+                        m_spectrum.fill(0.0f);
+                        emit spectrumChanged();
+                    }
+                }
+            });
     connect(&m_player, &QMediaPlayer::durationChanged, this, [this](qint64 newDuration) {
         emit durationChanged();
         if (newDuration > 0 && m_pendingSeek != 0) {
