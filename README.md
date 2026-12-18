@@ -2,7 +2,7 @@
 
 Kaleido is a minimalist, audio-reactive visualizer for creating music videos from local audio files. It is designed to be captured by external recording software: the application window shows the visualization only, without conventional media-player controls or track metadata.
 
-> **Development status:** early development. The current code builds and its automated unit tests pass in the Ubuntu 24.04 CI environment. The CI also smoke-tests QML startup. Real audio playback, supported codecs, and desktop behavior still require validation on a Linux desktop, including CachyOS/KDE Plasma.
+> **Development status:** early development. The automated Linux CI builds the project, smoke-tests QML startup, and runs unit tests. The initial desktop test on CachyOS confirmed the minimalist presentation, spectrum animation, and keyboard shortcuts. Further desktop/backend, codec, and capture-workflow validation remains ongoing.
 
 ## Features
 
@@ -10,7 +10,7 @@ Kaleido is a minimalist, audio-reactive visualizer for creating music videos fro
 - Drop another file to replace the current track.
 - Analyze decoded audio samples using a radix-2 FFT and Hann window.
 - Render 48 logarithmically spaced frequency bands in Qt Quick.
-- Frameless application window.
+- Frameless application window with a centered 16:9 visual canvas; unused space around it remains black.
 - Invisible keyboard shortcuts:
   - **Space** — toggle playback and pause.
   - **Right Arrow** — seek forward 5 seconds.
@@ -64,9 +64,9 @@ The GitHub Actions workflow provides an Ubuntu-based build and test environment.
 ## Design constraints and known limitations
 
 - The application is intended to display only the audio visualization.
-- The initial window size is 16:9, but a strict aspect-ratio lock is not guaranteed. Window-manager and compositor behavior must be tested separately.
+- The visual composition is kept at 16:9 inside the window. On ultrawide displays, black side bars preserve the composition without stretching it; on other aspect ratios, unused space may appear on the sides or top and bottom.
 - Audio playback and decoding depend on Qt Multimedia's configured backend and available codecs.
-- The current implementation has not yet been validated on CachyOS, KDE Plasma Wayland, or KDE Plasma X11.
+- Initial desktop testing has been performed on CachyOS; broader KDE Plasma Wayland/X11 behavior and other Linux environments still require validation.
 - Video recording is expected to be performed by external capture software; built-in recording is not part of the current scope.
 
 ## Project documentation
