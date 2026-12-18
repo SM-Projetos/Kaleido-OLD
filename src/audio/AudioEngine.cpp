@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <limits>
 
 AudioEngine::AudioEngine(QObject *parent)
     : QObject(parent)
