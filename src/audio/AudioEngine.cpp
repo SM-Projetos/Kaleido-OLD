@@ -1,10 +1,12 @@
 #include "AudioEngine.h"
 
 #include <QAudioFormat>
+#include <QDebug>
 #include <QFileInfo>
 #include <QVariant>
 #include <algorithm>
 #include <cmath>
+#include <cstring>
 
 AudioEngine::AudioEngine(QObject *parent)
     : QObject(parent)
@@ -29,6 +31,9 @@ AudioEngine::AudioEngine(QObject *parent)
             [this](QMediaPlayer::Error, const QString &message) {
                 emit errorOccurred(message);
             });
+    connect(this, &AudioEngine::errorOccurred, this, [](const QString &message) {
+        qWarning().noquote() << "Kaleido:" << message;
+    });
     connect(&m_bufferOutput, &QAudioBufferOutput::audioBufferReceived,
             this, &AudioEngine::processBuffer);
 }
@@ -73,8 +78,9 @@ qint64 AudioEngine::clampPosition(qint64 current, qint64 delta, qint64 duration)
 
 void AudioEngine::load(const QUrl &url)
 {
-    if (!url.isLocalFile() || !QFileInfo::exists(url.toLocalFile())) {
-        emit errorOccurred(QStringLiteral("Audio source must be an existing local file."));
+    const QFileInfo fileInfo(url.toLocalFile());
+    if (!url.isLocalFile() || !fileInfo.exists() || !fileInfo.isFile() || !fileInfo.isReadable()) {
+        emit errorOccurred(QStringLiteral("Audio source must be an existing, readable local file."));
         return;
     }
 
@@ -100,7 +106,13 @@ void AudioEngine::togglePlayback()
 void AudioEngine::seekBy(qint64 milliseconds)
 {
     if (duration() <= 0) {
-        m_pendingSeek += milliseconds;
+        if ((milliseconds > 0 && m_pendingSeek > std::numeric_limits<qint64>::max() - milliseconds)
+            || (milliseconds < 0 && m_pendingSeek < std::numeric_limits<qint64>::min() - milliseconds)) {
+            m_pendingSeek = milliseconds > 0 ? std::numeric_limits<qint64>::max()
+                                             : std::numeric_limits<qint64>::min();
+        } else {
+            m_pendingSeek += milliseconds;
+        }
         return;
     }
     m_player.setPosition(clampPosition(position(), milliseconds, duration()));
@@ -108,41 +120,53 @@ void AudioEngine::seekBy(qint64 milliseconds)
 
 void AudioEngine::processBuffer(const QAudioBuffer &buffer)
 {
-    if (buffer.frameCount() <= 0 || buffer.format().channelCount() <= 0) {
-        m_spectrum.fill(0.0f);
-        emit spectrumChanged();
-        return;
-    }
-
     const QAudioFormat format = buffer.format();
     const int channels = format.channelCount();
-    QVector<float> mono;
-    mono.reserve(buffer.frameCount());
-    const char *raw = buffer.constData<char>();
+    const int bytesPerSample = format.bytesPerSample();
+    const int bytesPerFrame = format.bytesPerFrame();
 
-    if (!raw) {
-        m_spectrum.fill(0.0f);
-        emit spectrumChanged();
+    if (buffer.frameCount() <= 0 || channels <= 0 || format.sampleRate() <= 0
+        || bytesPerSample <= 0 || bytesPerFrame != channels * bytesPerSample
+        || static_cast<qint64>(buffer.frameCount()) * bytesPerFrame > buffer.byteCount()) {
+        emit errorOccurred(QStringLiteral("Received an invalid or unsupported audio buffer format."));
         return;
     }
+
+    const char *raw = buffer.constData<char>();
+    if (!raw) {
+        emit errorOccurred(QStringLiteral("Received an empty audio buffer."));
+        return;
+    }
+
+    QVector<float> mono;
+    mono.reserve(buffer.frameCount());
 
     for (int frame = 0; frame < buffer.frameCount(); ++frame) {
         double sum = 0.0;
         for (int channel = 0; channel < channels; ++channel) {
-            const int index = frame * channels + channel;
+            const int offset = frame * bytesPerFrame + channel * bytesPerSample;
             double sample = 0.0;
             switch (format.sampleFormat()) {
-            case QAudioFormat::Float:
-                sample = reinterpret_cast<const float *>(raw)[index];
+            case QAudioFormat::Float: {
+                float value = 0.0f;
+                std::memcpy(&value, raw + offset, sizeof(value));
+                sample = value;
                 break;
-            case QAudioFormat::Int16:
-                sample = reinterpret_cast<const qint16 *>(raw)[index] / 32768.0;
+            }
+            case QAudioFormat::Int16: {
+                qint16 value = 0;
+                std::memcpy(&value, raw + offset, sizeof(value));
+                sample = value / 32768.0;
                 break;
-            case QAudioFormat::Int32:
-                sample = reinterpret_cast<const qint32 *>(raw)[index] / 2147483648.0;
+            }
+            case QAudioFormat::Int32: {
+                qint32 value = 0;
+                std::memcpy(&value, raw + offset, sizeof(value));
+                sample = value / 2147483648.0;
                 break;
+            }
             case QAudioFormat::UInt8:
-                sample = (static_cast<unsigned char>(raw[index]) - 128) / 128.0;
+                sample = (static_cast<unsigned char>(raw[offset]) - 128) / 128.0;
                 break;
             default:
                 emit errorOccurred(QStringLiteral("Unsupported audio sample format."));
