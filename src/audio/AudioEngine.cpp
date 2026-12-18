@@ -106,6 +106,9 @@ void AudioEngine::togglePlayback()
 
 void AudioEngine::seekBy(qint64 milliseconds)
 {
+    if (m_player.source().isEmpty())
+        return;
+
     if (duration() <= 0) {
         if ((milliseconds > 0 && m_pendingSeek > std::numeric_limits<qint64>::max() - milliseconds)
             || (milliseconds < 0 && m_pendingSeek < std::numeric_limits<qint64>::min() - milliseconds)) {
@@ -179,14 +182,19 @@ void AudioEngine::processBuffer(const QAudioBuffer &buffer)
     }
 
     m_sampleWindow += mono;
-    if (m_sampleWindow.size() < AudioSpectrumAnalyzer::FftSize)
-        return;
+    bool spectrumUpdated = false;
 
-    const QVector<float> window = m_sampleWindow.mid(m_sampleWindow.size() - AudioSpectrumAnalyzer::FftSize);
-    const auto fresh = AudioSpectrumAnalyzer::analyze(window, format.sampleRate());
-    for (int i = 0; i < m_spectrum.size(); ++i)
-        m_spectrum[i] = 0.72f * m_spectrum[i] + 0.28f * fresh[i];
-    // Keep a 75% overlap to update the display smoothly without accumulating latency.
-    m_sampleWindow = m_sampleWindow.mid(AudioSpectrumAnalyzer::FftSize / 4);
-    emit spectrumChanged();
+    // Process every complete FFT window and retain a 75% overlap. This keeps
+    // memory bounded even when the backend delivers unusually large buffers.
+    while (m_sampleWindow.size() >= AudioSpectrumAnalyzer::FftSize) {
+        const QVector<float> window = m_sampleWindow.mid(0, AudioSpectrumAnalyzer::FftSize);
+        const auto fresh = AudioSpectrumAnalyzer::analyze(window, format.sampleRate());
+        for (int i = 0; i < m_spectrum.size(); ++i)
+            m_spectrum[i] = 0.72f * m_spectrum[i] + 0.28f * fresh[i];
+        m_sampleWindow.remove(0, AudioSpectrumAnalyzer::FftSize / 4);
+        spectrumUpdated = true;
+    }
+
+    if (spectrumUpdated)
+        emit spectrumChanged();
 }
