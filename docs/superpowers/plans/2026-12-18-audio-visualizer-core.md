@@ -96,7 +96,7 @@
 - [ ] **Passo 1: criar verificações automatizadas disponíveis para o componente visual e registrar o contrato de ausência de controles; se teste QML exigir ambiente gráfico, executá-lo com Qt Quick Test em modo apropriado.**
 - [ ] **Passo 2: confirmar que a verificação falha antes de criar o componente.**
 - [x] **Passo 3: implementar barras reativas, DropArea e atalhos sem elementos de interface de player.**
-- [x] **Passo 4: executar testes QML e compilar a aplicação.**
+- [x] **Passo 4: compilar a aplicação e executar o smoke test de inicialização QML em ambiente offscreen.**
 - [ ] **Passo 5: conferir visualmente que a janela contém somente o espectro e nenhum elemento de controle.**
 
 ### Tarefa 4: CI, documentação e verificação final
