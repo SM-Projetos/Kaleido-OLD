@@ -85,7 +85,6 @@ QVector<float> AudioSpectrumAnalyzer::analyze(const QVector<float> &samples, int
     }
 
     QVector<double> magnitudes(BandCount, 0.0);
-    const double nyquist = sampleRate / 2.0;
     for (int bin = 1; bin < FftSize / 2; ++bin) {
         const double frequency = static_cast<double>(bin) * sampleRate / FftSize;
         const int band = bandForFrequency(frequency, sampleRate);
