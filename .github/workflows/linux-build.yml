@@ -27,5 +27,24 @@ jobs:
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
       - name: Build
         run: cmake --build build --parallel 2
+      - name: Smoke-test QML startup
+        shell: bash
+        run: |
+          set +e
+          QT_QPA_PLATFORM=offscreen timeout 8s ./build/kaleido-player > build/kaleido-smoke.log 2>&1
+          status=$?
+          set -e
+
+          if [ "$status" -ne 124 ]; then
+            cat build/kaleido-smoke.log
+            echo "Application did not remain running during the QML startup smoke test (exit: $status)."
+            exit 1
+          fi
+
+          if grep -E "QQmlApplicationEngine failed to load component|module .* is not installed|Type .* unavailable|Cannot assign to non-existent property" build/kaleido-smoke.log; then
+            cat build/kaleido-smoke.log
+            exit 1
+          fi
+
       - name: Run unit tests
         run: ctest --test-dir build --output-on-failure
