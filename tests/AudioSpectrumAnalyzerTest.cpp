@@ -58,7 +58,7 @@ private slots:
 
     void invalidInputReturnsFiniteZeroBands()
     {
-        for (const auto result : {AudioSpectrumAnalyzer::analyze({}, 48000),
+        for (const auto &result : {AudioSpectrumAnalyzer::analyze({}, 48000),
                                    AudioSpectrumAnalyzer::analyze(QVector<float>(2048), 0)}) {
             QCOMPARE(result.size(), 48);
             for (float value : result)
