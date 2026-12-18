@@ -1,0 +1,17 @@
+# CMake
+/build/
+/cmake-build-*/
+
+# Qt Creator
+/CMakeLists.txt.user*
+/.qtcreator/
+/.qmlproject.user
+
+# IDEs
+/.idea/
+/.vscode/
+
+# Generated Qt/QML files
+/qmlls.ini
+*.qmlc
+*.jsc
