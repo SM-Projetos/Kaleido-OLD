@@ -8,6 +8,8 @@
 
 **Tecnologias:** C++17, Qt 6.8+, Qt Quick, Qt Multimedia, Qt Test e CMake.
 
+**Estado em 2026-12-18:** implementação inicial concluída. CI remoto no Ubuntu 24.04 confirmou configuração, compilação, inicialização QML em modo offscreen e testes unitários. A inspeção visual, reprodução real, codecs, troca de faixas e atalhos funcionais ainda dependem de teste no desktop. As etapas TDD de demonstrar falha antes da implementação não foram executadas e permanecem desmarcadas.
+
 **Especificação:** `docs/superpowers/specs/2026-12-18-audio-visualizer-design.md`
 
 ## Restrições globais
@@ -52,9 +54,9 @@
   - `allBandValuesAreFiniteAndNormalized`: sinal de amplitude elevada não gera NaN/Inf nem valores fora de [0,1].
 
 - [ ] **Passo 2: executar os testes e confirmar falha pela ausência do analisador.**
-- [ ] **Passo 3: implementar FFT radix-2, janela Hann, agregação logarítmica e normalização.**
-- [ ] **Passo 4: executar novamente os testes; todos devem passar.**
-- [ ] **Passo 5: compilar o alvo de testes e registrar o resultado.**
+- [x] **Passo 3: implementar FFT radix-2, janela Hann, agregação logarítmica e normalização.**
+- [x] **Passo 4: executar novamente os testes; todos devem passar.**
+- [x] **Passo 5: compilar o alvo de testes e registrar o resultado.**
 
 ### Tarefa 2: Motor de reprodução e captura de buffers
 
@@ -72,11 +74,11 @@
 - Criar `QMediaPlayer`, `QAudioOutput` e `QAudioBufferOutput`; conectar buffers ao analisador; publicar o espectro em frequência limitada à atualização da interface.
 - Registrar o objeto como contexto QML antes de carregar a janela.
 
-- [ ] **Passo 1: adicionar testes para cálculo/clamp de seek em helper puro, cobrindo avanço, retrocesso e limites.**
+- [x] **Passo 1: adicionar testes para cálculo/clamp de seek em helper puro, cobrindo avanço, retrocesso e limites.**
 - [ ] **Passo 2: executar e confirmar falha antes da implementação.**
-- [ ] **Passo 3: implementar o helper e o motor Qt Multimedia, validando formato e tamanho dos buffers antes de convertê-los em mono.**
-- [ ] **Passo 4: executar testes unitários e compilar com Qt 6.8+.**
-- [ ] **Passo 5: verificar no código que QAudioBufferOutput está conectado ao QMediaPlayer e que os erros são emitidos sem inserir texto na janela.**
+- [x] **Passo 3: implementar o helper e o motor Qt Multimedia, validando formato e tamanho dos buffers antes de convertê-los em mono.**
+- [x] **Passo 4: executar testes unitários e compilar com Qt 6.8+.**
+- [x] **Passo 5: verificar no código que QAudioBufferOutput está conectado ao QMediaPlayer e que os erros são emitidos sem inserir texto na janela.**
 
 ### Tarefa 3: Entrada por arrastar e soltar, atalhos e espectro visual
 
@@ -93,8 +95,8 @@
 
 - [ ] **Passo 1: criar verificações automatizadas disponíveis para o componente visual e registrar o contrato de ausência de controles; se teste QML exigir ambiente gráfico, executá-lo com Qt Quick Test em modo apropriado.**
 - [ ] **Passo 2: confirmar que a verificação falha antes de criar o componente.**
-- [ ] **Passo 3: implementar barras reativas, DropArea e atalhos sem elementos de interface de player.**
-- [ ] **Passo 4: executar testes QML e compilar a aplicação.**
+- [x] **Passo 3: implementar barras reativas, DropArea e atalhos sem elementos de interface de player.**
+- [x] **Passo 4: executar testes QML e compilar a aplicação.**
 - [ ] **Passo 5: conferir visualmente que a janela contém somente o espectro e nenhum elemento de controle.**
 
 ### Tarefa 4: CI, documentação e verificação final
@@ -103,10 +105,10 @@
 - Criar: `.github/workflows/linux-build.yml`
 - Modificar: `README.md`
 
-- [ ] **Passo 1: documentar no README os requisitos Qt 6.8+, pacote Qt Multimedia, comportamento sem controles e atalhos.**
-- [ ] **Passo 2: criar CI Linux que instale Qt 6.8+ com Qt Multimedia e Qt Test, configure CMake, compile e execute os testes.**
-- [ ] **Passo 3: validar a sintaxe do workflow e a configuração CMake; executar CI se a execução estiver disponível.**
-- [ ] **Passo 4: registrar separadamente o que foi verificado remotamente e o que ainda exige teste manual no CachyOS, Wayland e X11.**
+- [x] **Passo 1: documentar no README os requisitos Qt 6.8+, pacote Qt Multimedia, comportamento sem controles e atalhos.**
+- [x] **Passo 2: criar CI Linux que instale Qt 6.8+ com Qt Multimedia e Qt Test, configure CMake, compile e execute os testes.**
+- [x] **Passo 3: validar a sintaxe do workflow e a configuração CMake; executar CI se a execução estiver disponível.**
+- [x] **Passo 4: registrar separadamente o que foi verificado remotamente e o que ainda exige teste manual no CachyOS, Wayland e X11.**
 
 ---
 
