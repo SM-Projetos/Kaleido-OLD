@@ -8,6 +8,8 @@
 #include <QAudioOutput>
 #include <QAudioBufferOutput>
 #include <QUrl>
+#include <QVariant>
+#include <QVector>
 
 class AudioEngine : public QObject
 {
