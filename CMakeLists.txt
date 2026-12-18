@@ -32,6 +32,9 @@ target_link_libraries(kaleido-player
         Qt6::Quick
         Qt6::Multimedia
 )
+target_compile_options(kaleido-player PRIVATE
+    $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall;-Wextra;-Wpedantic>
+)
 
 enable_testing()
 
@@ -41,6 +44,9 @@ qt_add_executable(AudioSpectrumAnalyzerTest
 )
 target_include_directories(AudioSpectrumAnalyzerTest PRIVATE src)
 target_link_libraries(AudioSpectrumAnalyzerTest PRIVATE Qt6::Test)
+target_compile_options(AudioSpectrumAnalyzerTest PRIVATE
+    $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall;-Wextra;-Wpedantic>
+)
 add_test(NAME AudioSpectrumAnalyzerTest COMMAND AudioSpectrumAnalyzerTest)
 
 qt_add_executable(AudioEngineTest
@@ -50,6 +56,9 @@ qt_add_executable(AudioEngineTest
 )
 target_include_directories(AudioEngineTest PRIVATE src)
 target_link_libraries(AudioEngineTest PRIVATE Qt6::Test Qt6::Multimedia)
+target_compile_options(AudioEngineTest PRIVATE
+    $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall;-Wextra;-Wpedantic>
+)
 add_test(NAME AudioEngineTest COMMAND AudioEngineTest)
 
 install(TARGETS kaleido-player
