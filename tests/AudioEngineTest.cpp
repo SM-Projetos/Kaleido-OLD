@@ -48,7 +48,7 @@ private slots:
         format.setChannelCount(1);
         format.setSampleFormat(QAudioFormat::Float);
 
-        QByteArray data(frameCount * static_cast<qsizetype>(sizeof(float)), '\\0');
+        QByteArray data(frameCount * static_cast<qsizetype>(sizeof(float)), '\0');
         for (int frame = 0; frame < frameCount; ++frame) {
             const float sample = static_cast<float>(std::sin(2.0 * pi * frequency * frame / sampleRate));
             std::memcpy(data.data() + frame * static_cast<qsizetype>(sizeof(float)), &sample, sizeof(sample));
