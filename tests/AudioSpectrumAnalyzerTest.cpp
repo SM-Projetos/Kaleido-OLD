@@ -2,6 +2,7 @@
 
 #include <QtTest/QtTest>
 #include <cmath>
+#include <limits>
 
 class AudioSpectrumAnalyzerTest : public QObject
 {
@@ -29,6 +30,30 @@ private slots:
         const int band = AudioSpectrumAnalyzer::bandForFrequency(frequency, sampleRate);
         QVERIFY(band >= 0);
         QVERIFY(result[band] > 0.0f);
+    }
+
+    void frequenciesOutsideAnalysisRangeAreRejected()
+    {
+        QCOMPARE(AudioSpectrumAnalyzer::bandForFrequency(39.9, 48000), -1);
+        QCOMPARE(AudioSpectrumAnalyzer::bandForFrequency(16001.0, 48000), -1);
+        QCOMPARE(AudioSpectrumAnalyzer::bandForFrequency(1000.0, 0), -1);
+        QCOMPARE(AudioSpectrumAnalyzer::bandForFrequency(1000.0, 16000), -1);
+        QVERIFY(AudioSpectrumAnalyzer::bandForFrequency(40.0, 48000) >= 0);
+        QVERIFY(AudioSpectrumAnalyzer::bandForFrequency(16000.0, 48000) >= 0);
+    }
+
+    void nonFiniteSamplesDoNotContaminateSpectrum()
+    {
+        QVector<float> samples(2048, std::numeric_limits<float>::quiet_NaN());
+        samples[0] = std::numeric_limits<float>::infinity();
+        samples[1] = -std::numeric_limits<float>::infinity();
+
+        const auto result = AudioSpectrumAnalyzer::analyze(samples, 48000);
+        QCOMPARE(result.size(), 48);
+        for (float value : result) {
+            QVERIFY(std::isfinite(value));
+            QCOMPARE(value, 0.0f);
+        }
     }
 
     void invalidInputReturnsFiniteZeroBands()
