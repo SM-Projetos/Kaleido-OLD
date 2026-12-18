@@ -15,7 +15,7 @@ AudioEngine::AudioEngine(QObject *parent)
     m_player.setAudioOutput(&m_audioOutput);
     m_player.setAudioBufferOutput(&m_bufferOutput);
 
-    connect(&m_player, &QMediaPlayer::playbackStateChanged, this, &playingChanged);
+    connect(&m_player, &QMediaPlayer::playbackStateChanged, this, &AudioEngine::playingChanged);
     connect(&m_player, &QMediaPlayer::durationChanged, this, [this](qint64 newDuration) {
         emit durationChanged();
         if (newDuration > 0 && m_pendingSeek != 0) {
@@ -24,7 +24,7 @@ AudioEngine::AudioEngine(QObject *parent)
             m_player.setPosition(clampPosition(m_player.position(), pending, newDuration));
         }
     });
-    connect(&m_player, &QMediaPlayer::positionChanged, this, &positionChanged);
+    connect(&m_player, &QMediaPlayer::positionChanged, this, &AudioEngine::positionChanged);
     connect(&m_player, &QMediaPlayer::errorOccurred, this,
             [this](QMediaPlayer::Error, const QString &message) {
                 emit errorOccurred(message);
@@ -118,7 +118,13 @@ void AudioEngine::processBuffer(const QAudioBuffer &buffer)
     const int channels = format.channelCount();
     QVector<float> mono;
     mono.reserve(buffer.frameCount());
-    const char *raw = static_cast<const char *>(buffer.constData());
+    const char *raw = buffer.constData<char>();
+
+    if (!raw) {
+        m_spectrum.fill(0.0f);
+        emit spectrumChanged();
+        return;
+    }
 
     for (int frame = 0; frame < buffer.frameCount(); ++frame) {
         double sum = 0.0;
