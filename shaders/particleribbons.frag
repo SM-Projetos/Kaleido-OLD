@@ -1,8 +1,20 @@
 #version 440
 layout(location=0) in vec2 qt_TexCoord0;
 layout(location=0) out vec4 fragColor;
-uniform float phase, strength, bass, mids, highs;
-uniform vec4 colorA, colorB, colorC;
+
+layout(std140, binding = 0) uniform buf {
+    mat4 qt_Matrix;
+    float qt_Opacity;
+    float bass;
+    float mids;
+    float highs;
+    float phase;
+    float strength;
+    vec4 colorA;
+    vec4 colorB;
+    vec4 colorC;
+};
+
 void main(){
  vec2 uv=qt_TexCoord0;float aspect=1.77778,total=0.0;vec3 color=vec3(0.0);
  for(int ribbon=0;ribbon<7;++ribbon){
