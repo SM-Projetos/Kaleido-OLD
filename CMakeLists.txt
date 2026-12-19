@@ -37,6 +37,7 @@ qt_add_resources(kaleido-player "qml"
 
 qt_add_shaders(kaleido-player "kaleido_shaders"
     PREFIX "/shaders"
+    BASE "${CMAKE_CURRENT_SOURCE_DIR}/shaders"
     FILES
         shaders/organicflow.frag
         shaders/liquidpulse.frag
