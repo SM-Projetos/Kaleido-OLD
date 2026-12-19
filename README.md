@@ -33,7 +33,8 @@ The visual composition excludes conventional playback controls, track metadata, 
 ## Technology
 
 - C++17
-- Qt 6.8 or newer (Qt Quick / QML / Multimedia)
+- Qt 6.8 or newer (Qt Quick / QML / Multimedia / ShaderTools)
+- GPU fragment shaders (Qt ShaderEffect/QSB) for Organic Flow, Liquid Pulse, and Particle Ribbons; CPU-side audio analysis sends bass, mid, and high-band values as shader uniforms.
 - TagLib for embedded audio tags
 - CMake 3.21 or newer
 - Qt Test
