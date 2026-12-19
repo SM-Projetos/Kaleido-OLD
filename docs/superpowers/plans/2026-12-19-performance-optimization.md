@@ -31,3 +31,14 @@
 ## Next engineering step
 
 If the first pass does not achieve stable frame pacing on the target desktop, replace the most expensive Canvas-based effects with Qt Quick Scene Graph rendering (custom `QQuickItem`/scene-graph nodes or GPU shaders). Canvas threading is an intermediate improvement, not a claim that the effects are now GPU-native.
+
+
+## Second pass — reduce expensive Canvas work
+
+Applied to the three effects identified during desktop testing:
+
+- Organic Flow: reduce curve samples from 181 to 101 per lane and lower Canvas shadow blur.
+- Liquid Pulse: reduce contour layers from five to four, samples from 181 to 101 per contour, and lower contour/pulse shadow blur.
+- Particle Ribbons: reduce particles from 24 to 16 per ribbon (168 to 112 total), curve samples from 81 to 49 per ribbon, precompute eight particle color values per ribbon instead of resolving a color for each particle, and remove per-particle shadow blur.
+
+These are workload reductions intended to preserve the visual concept and audio response while lowering per-frame CPU/Canvas cost. No FPS benchmark or visual equivalence claim has been made; build, automated tests, and manual playback validation remain necessary.
