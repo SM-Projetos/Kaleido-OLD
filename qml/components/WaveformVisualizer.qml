@@ -1,7 +1,7 @@
 import QtQuick
 
 Item {
-    property var magnitudes: []
+    property var samples: []
     property real strength: 1.0
     Canvas {
         id: canvas
@@ -9,44 +9,32 @@ Item {
         onPaint: {
             const ctx = getContext("2d")
             ctx.clearRect(0, 0, width, height)
-            const count = magnitudes.length
+            const count = samples.length
             if (count < 2) return
             const mid = height * 0.5
-            const amp = height * 0.42 * strength
+            const amp = height * 0.44 * strength
             ctx.beginPath()
             for (let i = 0; i < count; ++i) {
                 const x = (i / (count - 1)) * width
-                const v = Math.max(0, Math.min(1, magnitudes[i] || 0))
-                const y = mid - (v * amp)
+                const sample = Math.max(-1, Math.min(1, samples[i] || 0))
+                const y = mid - sample * amp
                 if (i === 0) ctx.moveTo(x, y)
                 else ctx.lineTo(x, y)
             }
-            for (let i = count - 1; i >= 0; --i) {
-                const x = (i / (count - 1)) * width
-                const v = Math.max(0, Math.min(1, magnitudes[i] || 0))
-                ctx.lineTo(x, mid + v * amp)
-            }
+            ctx.lineTo(width, mid)
+            ctx.lineTo(0, mid)
             ctx.closePath()
             ctx.fillStyle = "#a78bfa"
-            ctx.globalAlpha = 0.24
+            ctx.globalAlpha = 0.22
             ctx.fill()
-            ctx.globalAlpha = 0.85
+            ctx.globalAlpha = 0.9
             ctx.strokeStyle = "#c4b5fd"
             ctx.lineWidth = Math.max(2, height * 0.003)
             ctx.beginPath()
             for (let i = 0; i < count; ++i) {
                 const x = (i / (count - 1)) * width
-                const v = Math.max(0, Math.min(1, magnitudes[i] || 0))
-                const y = mid - v * amp
-                if (i === 0) ctx.moveTo(x, y)
-                else ctx.lineTo(x, y)
-            }
-            ctx.stroke()
-            ctx.beginPath()
-            for (let i = 0; i < count; ++i) {
-                const x = (i / (count - 1)) * width
-                const v = Math.max(0, Math.min(1, magnitudes[i] || 0))
-                const y = mid + v * amp
+                const sample = Math.max(-1, Math.min(1, samples[i] || 0))
+                const y = mid - sample * amp
                 if (i === 0) ctx.moveTo(x, y)
                 else ctx.lineTo(x, y)
             }
@@ -54,6 +42,6 @@ Item {
             ctx.globalAlpha = 1
         }
     }
-    onMagnitudesChanged: canvas.requestPaint()
+    onSamplesChanged: canvas.requestPaint()
     onStrengthChanged: canvas.requestPaint()
 }
