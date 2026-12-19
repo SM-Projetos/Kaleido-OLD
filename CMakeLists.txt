@@ -12,7 +12,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_AUTOMOC ON)
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Quick Multimedia Test)
-find_package(TagLib CONFIG REQUIRED)
+find_package(PkgConfig REQUIRED)\npkg_check_modules(TAGLIB REQUIRED IMPORTED_TARGET taglib)
 
 qt_add_executable(kaleido-player
     src/main.cpp
@@ -32,7 +32,7 @@ target_link_libraries(kaleido-player
     PRIVATE
         Qt6::Quick
         Qt6::Multimedia
-        TagLib::tag
+        PkgConfig::TAGLIB
 )
 target_compile_options(kaleido-player PRIVATE
     $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall>
