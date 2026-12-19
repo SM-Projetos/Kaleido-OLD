@@ -23,7 +23,7 @@ Item {
         repeat: true
         running: root.visible
         onTriggered: {
-            root.phase += 0.012
+            root.phase += 0.06
             canvas.requestPaint()
         }
     }
@@ -71,7 +71,8 @@ Item {
                 ctx.stroke()
                 for (let particle = 0; particle < root.particlesPerRibbon; ++particle) {
                     const seed = particle * 0.61803398875 + ribbon * 0.173
-                    const speed = 0.055 + root.energyAt((particle * 3 + ribbon * 7) % root.magnitudes.length) * 0.10
+                    const energy = root.energyAt((particle * 3 + ribbon * 7) % root.magnitudes.length)
+                    const speed = 0.12 + energy * 0.25
                     const t = ((seed + root.phase * speed) % 1 + 1) % 1
                     const x = t * width
                     const y = centerY
