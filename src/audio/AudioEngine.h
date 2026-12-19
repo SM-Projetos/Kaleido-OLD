@@ -12,6 +12,7 @@
 #include <QVector>
 #include <QString>
 #include <QImage>
+#include <QElapsedTimer>
 
 class AudioEngine : public QObject
 {
@@ -78,4 +79,8 @@ private:
     QVariantList m_lyricLines;
     QVector<qint64> m_lyricTimestamps;
     int m_currentLyricIndex = -1;
+    QElapsedTimer m_waveformUpdateClock;
+    QElapsedTimer m_spectrumUpdateClock;
+    bool m_hasPublishedWaveform = false;
+    bool m_hasPublishedSpectrum = false;
 };
