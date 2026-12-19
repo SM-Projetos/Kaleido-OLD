@@ -124,6 +124,7 @@ void AudioEngine::load(const QUrl &url)
     m_spectrum.fill(0.0f);
     m_sampleWindow.clear();
     emit spectrumChanged();
+    m_manualCover = false;
     setCoverImage(QImage());
     setLyricsText(embeddedLyrics(fileInfo.absoluteFilePath()));
     m_player.setSource(url);
@@ -141,6 +142,7 @@ void AudioEngine::loadCover(const QUrl &url)
         emit errorOccurred(QStringLiteral("Could not read the dropped cover image."));
         return;
     }
+    m_manualCover = true;
     setCoverImage(image);
 }
 
@@ -178,6 +180,8 @@ void AudioEngine::setCoverImage(const QImage &image)
 
 void AudioEngine::refreshEmbeddedCover()
 {
+    if (m_manualCover)
+        return;
     const QVariant cover = m_player.metaData().value(QMediaMetaData::CoverArtImage);
     if (cover.canConvert<QImage>()) {
         const QImage image = cover.value<QImage>();
