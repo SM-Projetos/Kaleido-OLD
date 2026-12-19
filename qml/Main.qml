@@ -13,16 +13,39 @@ Window {
     color: "#090812"
     flags: Qt.Window | Qt.FramelessWindowHint
 
+    property int visualizerMode: 0
+    property bool settingsVisible: false
+    property bool fullScreenVisual: false
+    property real visualStrength: 1.0
+
     SpectrumVisualizer {
         anchors.fill: parent
         magnitudes: AudioEngine.spectrum
-        opacity: 0.28
+        opacity: root.visualizerMode === 0 ? (root.fullScreenVisual ? 0.88 : 0.28) : 0
+        visible: root.visualizerMode === 0
+    }
+
+    RadialVisualizer {
+        anchors.fill: parent
+        magnitudes: AudioEngine.spectrum
+        strength: root.visualStrength
+        opacity: root.fullScreenVisual ? 0.88 : 0.35
+        visible: root.visualizerMode === 1
+    }
+
+    WaveformVisualizer {
+        anchors.fill: parent
+        magnitudes: AudioEngine.spectrum
+        strength: root.visualStrength
+        opacity: root.fullScreenVisual ? 0.88 : 0.35
+        visible: root.visualizerMode === 2
     }
 
     Row {
         anchors.fill: parent
         anchors.margins: Math.min(root.width, root.height) * 0.055
         spacing: root.width * 0.045
+        visible: !root.fullScreenVisual
 
         Item {
             width: parent.width * 0.34
@@ -87,6 +110,25 @@ Window {
         }
     }
 
+    Rectangle {
+        anchors.fill: parent
+        color: "#090812"
+        opacity: 0.55
+        visible: root.settingsVisible
+        z: 90
+        MouseArea { anchors.fill: parent }
+    }
+
+    VisualizerSettings {
+        id: settings
+        visible: root.settingsVisible
+        selectedMode: root.visualizerMode
+        fullScreenVisual: root.fullScreenVisual
+        visualStrength: root.visualStrength
+        onModeSelected: function(mode) { root.visualizerMode = mode }
+        onCloseRequested: root.settingsVisible = false
+    }
+
     Item {
         anchors.fill: parent
         focus: true
@@ -99,6 +141,18 @@ Window {
                 event.accepted = true
             } else if (event.key === Qt.Key_Left) {
                 AudioEngine.seekBy(-5000)
+                event.accepted = true
+            } else if (event.key === Qt.Key_V && (event.modifiers & Qt.ShiftModifier)) {
+                root.visualizerMode = (root.visualizerMode + 2) % 3
+                event.accepted = true
+            } else if (event.key === Qt.Key_V) {
+                root.visualizerMode = (root.visualizerMode + 1) % 3
+                event.accepted = true
+            } else if (event.key === Qt.Key_C) {
+                root.settingsVisible = !root.settingsVisible
+                event.accepted = true
+            } else if (event.key === Qt.Key_Escape && root.settingsVisible) {
+                root.settingsVisible = false
                 event.accepted = true
             }
         }
