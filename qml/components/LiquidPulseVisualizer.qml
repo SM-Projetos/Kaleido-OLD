@@ -45,11 +45,11 @@ Item {
             const cx = width * 0.5
             const cy = height * 0.5
             const base = Math.min(width, height) * (0.19 + bass * 0.12 * root.strength)
-            const layers = 5
+            const layers = 4
             ctx.lineJoin = "round"
             for (let layer = layers - 1; layer >= 0; --layer) {
                 const scale = 1 + layer * 0.115
-                const points = 180
+                const points = 100
                 ctx.beginPath()
                 for (let i = 0; i <= points; ++i) {
                     const angle = i / points * Math.PI * 2
