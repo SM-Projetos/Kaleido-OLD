@@ -94,6 +94,9 @@ private slots:
         const int band = AudioSpectrumAnalyzer::bandForFrequency(frequency, sampleRate);
         QVERIFY(band >= 0);
         QVERIFY(spectrum[band].toFloat() > 0.0f);
+        const QVariantList waveform = engine.waveform();
+        QCOMPARE(waveform.size(), 160);
+        QVERIFY(waveform[0].toFloat() >= -1.0f && waveform[0].toFloat() <= 1.0f);
     }
 };
 
