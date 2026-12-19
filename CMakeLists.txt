@@ -25,6 +25,7 @@ qt_add_resources(kaleido-player "qml"
     PREFIX "/"
     FILES
         qml/Main.qml
+        qml/components/ColorUtils.js
         qml/components/SpectrumVisualizer.qml
         qml/components/RadialVisualizer.qml
         qml/components/WaveformVisualizer.qml
