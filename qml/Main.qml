@@ -109,15 +109,23 @@ Window {
         onDropped: function(drop) {
             if (!drop.hasUrls || drop.urls.length === 0)
                 return
+
+            // Load audio first so companion files override its embedded art/lyrics
+            // regardless of the order in which the desktop supplies dropped URLs.
+            for (let i = 0; i < drop.urls.length; ++i) {
+                const path = drop.urls[i].toString().toLowerCase()
+                if (path.endsWith(".mp3") || path.endsWith(".flac") || path.endsWith(".wav") ||
+                    path.endsWith(".ogg") || path.endsWith(".opus") || path.endsWith(".m4a") ||
+                    path.endsWith(".mp4") || path.endsWith(".aac") || path.endsWith(".wma") ||
+                    path.endsWith(".aiff")) {
+                    AudioEngine.load(drop.urls[i])
+                }
+            }
             for (let i = 0; i < drop.urls.length; ++i) {
                 const url = drop.urls[i]
                 const path = url.toString().toLowerCase()
-                if (path.endsWith(".mp3") || path.endsWith(".flac") || path.endsWith(".wav") ||
-                    path.endsWith(".ogg") || path.endsWith(".opus") || path.endsWith(".m4a") ||
-                    path.endsWith(".aac") || path.endsWith(".wma") || path.endsWith(".aiff")) {
-                    AudioEngine.load(url)
-                } else if (path.endsWith(".jpg") || path.endsWith(".jpeg") ||
-                           path.endsWith(".png") || path.endsWith(".webp") || path.endsWith(".bmp")) {
+                if (path.endsWith(".jpg") || path.endsWith(".jpeg") ||
+                    path.endsWith(".png") || path.endsWith(".webp") || path.endsWith(".bmp")) {
                     AudioEngine.loadCover(url)
                 } else if (path.endsWith(".lrc") || path.endsWith(".txt")) {
                     AudioEngine.loadLyrics(url)
