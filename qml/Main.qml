@@ -165,7 +165,6 @@ Window {
                 root.settingsVisible = !root.settingsVisible
                 event.accepted = true
             } else if (event.key === Qt.Key_Escape && root.settingsVisible) {
-                settingsWindow.visible = false
                 root.settingsVisible = false
                 event.accepted = true
             }
