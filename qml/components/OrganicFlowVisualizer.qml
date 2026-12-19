@@ -24,7 +24,8 @@ Item {
     Canvas {
         id: canvas
         anchors.fill: parent
-        renderTarget: Canvas.FramebufferObject
+        renderTarget: Canvas.Image
+        renderStrategy: Canvas.Threaded
         onPaint: {
             const ctx = getContext("2d")
             ctx.clearRect(0, 0, width, height)
@@ -57,10 +58,11 @@ Item {
             ctx.shadowBlur = 0
         }
     }
-    onMagnitudesChanged: canvas.requestPaint()
+    onMagnitudesChanged: if (root.visible) canvas.requestPaint()
     onStrengthChanged: canvas.requestPaint()
     onVisualColorChanged: canvas.requestPaint()
     onColorModeChanged: canvas.requestPaint()
     onColorPaletteChanged: canvas.requestPaint()
     onColorPhaseChanged: canvas.requestPaint()
+    onVisibleChanged: if (visible) canvas.requestPaint()
 }
