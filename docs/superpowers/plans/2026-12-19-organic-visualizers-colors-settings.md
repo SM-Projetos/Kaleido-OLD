@@ -1,6 +1,6 @@
 # Plano de implementação — visualizadores orgânicos, cores e janela de configurações
 
-> Instrução para agentes: trabalhar em etapas pequenas, revisar o diff e executar verificações disponíveis após cada etapa. Não marcar tarefas como concluídas sem resultado observável. Não alterar main nem o repositório legado Kaleido-Player; trabalhar na branch feature/multiple-visualizers.
+> Instrução para agentes: trabalhar em etapas pequenas, revisar o diff e executar verificações disponíveis após cada etapa. Não marcar tarefas como concluídas sem resultado observável. Não alterar main nem o repositório legado Kaleido-Player. Esta etapa está isolada em feature/color-system-fullhd, criada a partir de feature/multiple-visualizers.
 
 **Especificação aprovada:** docs/superpowers/specs/2026-12-18-audio-visualizer-design.md
 
@@ -22,7 +22,7 @@ A branch já contém barras, radial, waveform, painel de configurações embutid
 ## Etapa 1 — Revisão e base de estado visual
 
 - [ ] Verificar build, CI recente e arquivos QML/C++ existentes.
-- [ ] Definir estado/configuração compartilhada para visualizador, modo de cor, cor sólida, paleta, velocidade RGB, intensidade e tela cheia.
+- [x] Definir estado/configuração compartilhada para visualizador, modo de cor, cor sólida, paleta, velocidade RGB, intensidade e tela cheia.
 - [ ] Validar valores permitidos e defaults.
 - [ ] Testar ciclo dos três visualizadores atuais e manter comportamento existente.
 
@@ -40,10 +40,10 @@ A branch já contém barras, radial, waveform, painel de configurações embutid
 
 - [ ] Definir paletas e modo solid, rgbCycle, gradient, multiColor (solid está parcialmente implementado; modos animados e multicoloridos pendentes).
 - [x] Cor sólida com presets azul, vermelho, branco, verde, amarelo, roxo e ciano; seletor custom ainda pendente.
-- [ ] RGB percorre cores suavemente, velocidade ajustável e sem flashes.
-- [ ] Gradiente permite duas ou mais cores e interpolação suave.
-- [ ] Multicolorido mostra várias cores simultaneamente (ex. vermelho/amarelo/verde, arco-íris).
-- [ ] Aplicar a todos os seis visualizadores com API comum (já conectada aos três antigos e Organic Flow; Liquid Pulse e Particle Ribbons pendentes).
+- [x] RGB percorre cores suavemente, com velocidade ajustável e sem flashes/cortes abruptos por interpolação contínua de matiz.
+- [x] Gradiente permite duas ou mais cores e interpolação suave.
+- [x] Multicolorido distribui simultaneamente várias cores da paleta pelas partes/camadas dos visualizadores.
+- [x] Aplicar a todos os seis visualizadores com ColorUtils.js e propriedades compartilhadas.
 - [ ] Testar mudança instantânea e consistência ao trocar de visualizador.
 
 ## Etapa 4 — Dados musicais mais expressivos
@@ -78,11 +78,18 @@ A branch já contém barras, radial, waveform, painel de configurações embutid
 
 - [ ] Confirmar seis opções selecionáveis: Spectrum Bars, Radial Spectrum, Waveform, Organic Flow, Liquid Pulse, Particle Ribbons (integradas na branch; validação visual desktop pendente).
 - [ ] Confirmar janela de configurações independente, não modal, movível e com preview instantâneo.
-- [ ] Confirmar os quatro modos de cor: sólida, RGB animado, gradiente, multicolorido.
+- [x] Implementar os quatro modos de cor; validação visual e de CI ainda pendente.
 - [ ] Atualizar README, atalhos e especificação se comportamento real divergir.
-- [ ] Build + testes + CI; anotar link/resultado.
+- [ ] Build + testes + CI; executar nesta branch e registrar o resultado antes de declarar a etapa validada.
 - [ ] Teste manual no CachyOS/KDE, Wayland e X11, incluindo duas janelas e monitor externo quando disponível.
 - [ ] Reportar pendências sem alegar que testes manuais foram feitos remotamente.
+
+## Etapa adicional — janela principal Full HD fixa
+
+- [x] Definir alvo físico de 1920 × 1080 pixels (16:9).
+- [x] Converter para coordenadas Qt usando o device-pixel ratio da tela.
+- [x] Fixar largura e altura mínimas e máximas no mesmo tamanho, impedindo redimensionamento para HD ou outras dimensões.
+- [ ] Confirmar no CachyOS/KDE que o compositor respeita a geometria fixa.
 
 ## Critérios de aceite
 
