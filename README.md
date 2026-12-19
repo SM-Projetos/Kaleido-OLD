@@ -14,11 +14,17 @@ Kaleido is a minimalist, audio-reactive visualizer for creating music videos fro
 - Accept common audio formats, cover image formats, plain text lyrics, and timestamped LRC lyrics.
 - LRC timestamps synchronize the active line with playback; the lyric list scrolls to keep the current line near the center.
 - Render 48 logarithmically spaced frequency bands in Qt Quick.
+- Switch between vertical bars, circular spectrum, and a full-screen waveform visualizer.
+- Open an in-app visual settings panel to select a style, enable full-screen visualization, and adjust intensity.
 - Frameless window, initially sized to Full HD 1920×1080 (16:9).
 - Invisible keyboard shortcuts:
   - **Space** — toggle playback and pause.
   - **Right Arrow** — seek forward 5 seconds.
   - **Left Arrow** — seek backward 5 seconds.
+  - **V** — cycle to the next visualizer.
+  - **Shift + V** — cycle to the previous visualizer.
+  - **C** — open or close visualizer settings.
+  - **Esc** — close the settings panel.
 
 The visual composition excludes conventional playback controls, track metadata, progress bars, volume controls, and status text.
 
