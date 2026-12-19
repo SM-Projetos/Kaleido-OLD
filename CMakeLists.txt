@@ -29,6 +29,8 @@ qt_add_resources(kaleido-player "qml"
         qml/components/RadialVisualizer.qml
         qml/components/WaveformVisualizer.qml
         qml/components/OrganicFlowVisualizer.qml
+        qml/components/LiquidPulseVisualizer.qml
+        qml/components/ParticleRibbonsVisualizer.qml
         qml/components/SettingsWindow.qml
 )
 
