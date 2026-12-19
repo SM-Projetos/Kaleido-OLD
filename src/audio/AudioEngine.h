@@ -70,6 +70,7 @@ private:
     QVector<float> m_sampleWindow;
     qint64 m_pendingSeek = 0;
     QString m_coverData;
+    bool m_manualCover = false;
     QVariantList m_lyricLines;
     QVector<qint64> m_lyricTimestamps;
     int m_currentLyricIndex = -1;
