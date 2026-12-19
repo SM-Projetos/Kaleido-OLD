@@ -1,10 +1,14 @@
 import QtQuick
+import "ColorUtils.js" as ColorUtils
 
 Item {
     id: root
     property var magnitudes: []
     property real strength: 1.0
     property color visualColor: "#a78bfa"
+    property string colorMode: "solid"
+    property var colorPalette: ["#ff3b30", "#ffcc00", "#34c759"]
+    property real colorPhase: 0
     property real phase: 0
 
     function bandEnergy(start, end) {
@@ -59,17 +63,18 @@ Item {
                     else ctx.lineTo(x, y)
                 }
                 ctx.closePath()
-                ctx.strokeStyle = root.visualColor
+                const color = ColorUtils.colorAt(layer / (layers - 1), root.colorMode, root.visualColor, root.colorPalette, root.colorPhase).toString()
+                ctx.strokeStyle = color
                 ctx.globalAlpha = 0.16 + (layers - layer) * 0.105
                 ctx.lineWidth = 2 + layer * 1.1
-                ctx.shadowColor = root.visualColor
+                ctx.shadowColor = color
                 ctx.shadowBlur = 8 + layer * 3 + highs * 14
                 ctx.stroke()
             }
             const pulseRadius = base * (0.28 + bass * 0.3 * root.strength)
             ctx.beginPath()
             ctx.arc(cx, cy, pulseRadius, 0, Math.PI * 2)
-            ctx.strokeStyle = root.visualColor
+            ctx.strokeStyle = ColorUtils.colorAt(0.5, root.colorMode, root.visualColor, root.colorPalette, root.colorPhase).toString()
             ctx.globalAlpha = 0.18 + bass * 0.55
             ctx.lineWidth = 1.5 + bass * 5
             ctx.shadowBlur = 14 + bass * 20
@@ -81,4 +86,7 @@ Item {
     onMagnitudesChanged: canvas.requestPaint()
     onStrengthChanged: canvas.requestPaint()
     onVisualColorChanged: canvas.requestPaint()
+    onColorModeChanged: canvas.requestPaint()
+    onColorPaletteChanged: canvas.requestPaint()
+    onColorPhaseChanged: canvas.requestPaint()
 }
