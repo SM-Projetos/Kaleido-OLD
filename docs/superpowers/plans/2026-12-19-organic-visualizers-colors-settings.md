@@ -28,22 +28,22 @@ A branch já contém barras, radial, waveform, painel de configurações embutid
 
 ## Etapa 2 — Janela de configurações independente
 
-- [ ] Criar SettingsWindow.qml como Window Qt Quick separada, não modal.
-- [ ] Main abre/mostra a janela via atalho atual C; fechar settings não fecha main nem para o áudio.
+- [x] Criar SettingsWindow.qml como Window Qt Quick separada, não modal.
+- [x] Main abre/mostra a janela via atalho atual C; fechar settings não fecha main nem para o áudio.
 - [ ] Janela pode ser movida e redimensionada; confirmar comportamento com compositor Linux.
 - [ ] Reabrir mantém configurações de sessão.
-- [ ] Conectar todos os controles a estado compartilhado; alterações aplicadas imediatamente, sem botão Apply.
-- [ ] Remover ou adaptar VisualizerSettings.qml embutido para não manter dois painéis concorrentes.
+- [x] Conectar seleção de visualizador, intensidade e cor sólida a estado compartilhado; alterações aplicadas imediatamente, sem botão Apply.
+- [x] Remover o painel embutido da Main e registrar SettingsWindow.qml no CMake (o arquivo antigo ainda existe no repositório, mas não é usado).
 - [ ] Smoke test QML para criação, abertura/fechamento e sincronização básica de estado.
 
 ## Etapa 3 — Sistema de cores compartilhado
 
-- [ ] Definir paletas e modo solid, rgbCycle, gradient, multiColor.
-- [ ] Cor sólida com presets azul, vermelho, branco, verde, amarelo, roxo, ciano e custom.
+- [ ] Definir paletas e modo solid, rgbCycle, gradient, multiColor (solid está parcialmente implementado; modos animados e multicoloridos pendentes).
+- [x] Cor sólida com presets azul, vermelho, branco, verde, amarelo, roxo e ciano; seletor custom ainda pendente.
 - [ ] RGB percorre cores suavemente, velocidade ajustável e sem flashes.
 - [ ] Gradiente permite duas ou mais cores e interpolação suave.
 - [ ] Multicolorido mostra várias cores simultaneamente (ex. vermelho/amarelo/verde, arco-íris).
-- [ ] Aplicar a todos os seis visualizadores com API comum.
+- [ ] Aplicar a todos os seis visualizadores com API comum (já conectada aos três antigos e Organic Flow; Liquid Pulse e Particle Ribbons pendentes).
 - [ ] Testar mudança instantânea e consistência ao trocar de visualizador.
 
 ## Etapa 4 — Dados musicais mais expressivos
@@ -54,10 +54,10 @@ A branch já contém barras, radial, waveform, painel de configurações embutid
 
 ## Etapa 5 — Organic Flow
 
-- [ ] Criar componente visual com fitas/faixas irregulares e luminosas que se cruzam, ondulam e fluem.
+- [x] Criar componente visual inicial com fitas/faixas irregulares e luminosas que se cruzam, ondulam e fluem.
 - [ ] Usar shader procedural/GPU se compatível; evitar milhares de objetos individuais.
 - [ ] Graves modulam largura/amplitude; médios influenciam deformação/fluxo; agudos e transientes influenciam brilho/detalhes.
-- [ ] Reutilizar sistema de cores e controles de intensidade.
+- [x] Reutilizar sistema de cor sólida e controle de intensidade.
 - [ ] Verificar performance, suavidade, contraste e reatividade musical real.
 
 ## Etapa 6 — Liquid Pulse
@@ -76,7 +76,7 @@ A branch já contém barras, radial, waveform, painel de configurações embutid
 
 ## Etapa 8 — Integração, documentação e validação
 
-- [ ] Confirmar seis opções selecionáveis: Spectrum Bars, Radial Spectrum, Waveform, Organic Flow, Liquid Pulse, Particle Ribbons.
+- [ ] Confirmar seis opções selecionáveis: Spectrum Bars, Radial Spectrum, Waveform, Organic Flow, Liquid Pulse, Particle Ribbons (quatro disponíveis na primeira fase).
 - [ ] Confirmar janela de configurações independente, não modal, movível e com preview instantâneo.
 - [ ] Confirmar os quatro modos de cor: sólida, RGB animado, gradiente, multicolorido.
 - [ ] Atualizar README, atalhos e especificação se comportamento real divergir.
