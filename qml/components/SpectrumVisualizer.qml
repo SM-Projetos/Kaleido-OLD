@@ -5,6 +5,7 @@ Item {
 
     property var magnitudes: []
     property int bandCount: 48
+    property real strength: 1.0
 
     Row {
         anchors.fill: parent
@@ -16,7 +17,7 @@ Item {
 
             Rectangle {
                 width: (parent.width - (root.bandCount - 1) * parent.spacing) / root.bandCount
-                height: Math.max(2, (root.magnitudes[index] || 0) * parent.height * 0.92)
+                height: Math.max(2, Math.min(1, (root.magnitudes[index] || 0) * root.strength) * parent.height * 0.92)
                 anchors.bottom: parent.bottom
                 radius: width * 0.45
                 color: "#a78bfa"
