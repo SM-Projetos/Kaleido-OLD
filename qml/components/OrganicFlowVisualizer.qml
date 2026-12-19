@@ -35,8 +35,8 @@ Item {
             for (let lane = 0; lane < 6; ++lane) {
                 ctx.beginPath()
                 const laneOffset = (lane - 2.5) * height * 0.055
-                for (let step = 0; step <= 180; ++step) {
-                    const t = step / 180
+                for (let step = 0; step <= 100; ++step) {
+                    const t = step / 100
                     const x = t * width
                     const band = Math.min(root.magnitudes.length - 1, Math.floor(t * (root.magnitudes.length - 1)))
                     const energy = Math.max(0, Math.min(1, root.magnitudes[band] || 0))
