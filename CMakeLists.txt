@@ -26,6 +26,9 @@ qt_add_resources(kaleido-player "qml"
     FILES
         qml/Main.qml
         qml/components/SpectrumVisualizer.qml
+        qml/components/RadialVisualizer.qml
+        qml/components/WaveformVisualizer.qml
+        qml/components/VisualizerSettings.qml
 )
 
 target_include_directories(kaleido-player PRIVATE src)
