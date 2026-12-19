@@ -89,6 +89,19 @@ AudioEngine::AudioEngine(QObject *parent)
 bool AudioEngine::playing() const { return m_player.playbackState() == QMediaPlayer::PlayingState; }
 qint64 AudioEngine::duration() const { return m_player.duration(); }
 qint64 AudioEngine::position() const { return m_player.position(); }
+QVariantList AudioEngine::waveform() const
+{
+    QVariantList values;
+    constexpr int points = 160;
+    if (m_waveformSamples.isEmpty()) return values;
+    values.reserve(points);
+    for (int i = 0; i < points; ++i) {
+        const int index = static_cast<int>((static_cast<qint64>(i) * (m_waveformSamples.size() - 1)) / (points - 1));
+        values.append(m_waveformSamples[index]);
+    }
+    return values;
+}
+
 QVariantList AudioEngine::spectrum() const
 {
     QVariantList values;
@@ -123,6 +136,8 @@ void AudioEngine::load(const QUrl &url)
     m_pendingSeek = 0;
     m_spectrum.fill(0.0f);
     m_sampleWindow.clear();
+    m_waveformSamples.clear();
+    emit waveformChanged();
     emit spectrumChanged();
     m_manualCover = false;
     setCoverImage(QImage());
@@ -298,6 +313,10 @@ void AudioEngine::processBuffer(const QAudioBuffer &buffer)
         }
         mono.append(static_cast<float>(sum / channels));
     }
+    m_waveformSamples += mono;
+    if (m_waveformSamples.size() > 4096)
+        m_waveformSamples.remove(0, m_waveformSamples.size() - 4096);
+    emit waveformChanged();
     m_sampleWindow += mono;
     bool spectrumUpdated = false;
     while (m_sampleWindow.size() >= AudioSpectrumAnalyzer::FftSize) {
