@@ -16,7 +16,7 @@ Item {
         repeat: true
         running: root.visible
         onTriggered: {
-            root.phase += 0.035
+            root.phase += 0.11
             canvas.requestPaint()
         }
     }
