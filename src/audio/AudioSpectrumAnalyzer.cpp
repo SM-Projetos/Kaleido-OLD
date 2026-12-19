@@ -1,6 +1,10 @@
 #include "AudioSpectrumAnalyzer.h"
 
 #include <algorithm>
+#include <array>
+#include <QHash>
+#include <QMutex>
+#include <QMutexLocker>
 #include <cmath>
 #include <complex>
 #include <limits>
@@ -9,6 +13,35 @@ namespace {
 constexpr double Pi = 3.14159265358979323846;
 constexpr double MinFrequency = 40.0;
 constexpr double MaxFrequency = 16000.0;
+
+const std::array<double, AudioSpectrumAnalyzer::FftSize> &hannWindow()
+{
+    static const auto window = [] {
+        std::array<double, AudioSpectrumAnalyzer::FftSize> values{};
+        for (int i = 0; i < AudioSpectrumAnalyzer::FftSize; ++i)
+            values[static_cast<size_t>(i)] = 0.5 * (1.0 - std::cos(2.0 * Pi * i / (AudioSpectrumAnalyzer::FftSize - 1)));
+        return values;
+    }();
+    return window;
+}
+
+QVector<int> bandMapForSampleRate(int sampleRate)
+{
+    static QMutex mutex;
+    static QHash<int, QVector<int>> cache;
+    QMutexLocker locker(&mutex);
+    const auto found = cache.constFind(sampleRate);
+    if (found != cache.cend())
+        return found.value();
+
+    QVector<int> map(AudioSpectrumAnalyzer::FftSize / 2, -1);
+    for (int bin = 1; bin < AudioSpectrumAnalyzer::FftSize / 2; ++bin) {
+        const double frequency = static_cast<double>(bin) * sampleRate / AudioSpectrumAnalyzer::FftSize;
+        map[bin] = AudioSpectrumAnalyzer::bandForFrequency(frequency, sampleRate);
+    }
+    cache.insert(sampleRate, map);
+    return map;
+}
 
 QVector<float> zeroBands()
 {
@@ -52,11 +85,12 @@ QVector<float> AudioSpectrumAnalyzer::analyze(const QVector<float> &samples, int
     if (samples.size() < FftSize || sampleRate <= 0)
         return zeroBands();
 
+    const auto &window = hannWindow();
+    const QVector<int> binBands = bandMapForSampleRate(sampleRate);
     QVector<std::complex<double>> values(FftSize);
     for (int i = 0; i < FftSize; ++i) {
-        const double hann = 0.5 * (1.0 - std::cos(2.0 * Pi * i / (FftSize - 1)));
         const double sample = std::isfinite(samples[i]) ? samples[i] : 0.0;
-        values[i] = std::complex<double>(sample * hann, 0.0);
+        values[i] = std::complex<double>(sample * window[static_cast<size_t>(i)], 0.0);
     }
 
     for (int i = 1, j = 0; i < FftSize; ++i) {
@@ -86,8 +120,7 @@ QVector<float> AudioSpectrumAnalyzer::analyze(const QVector<float> &samples, int
 
     QVector<double> magnitudes(BandCount, 0.0);
     for (int bin = 1; bin < FftSize / 2; ++bin) {
-        const double frequency = static_cast<double>(bin) * sampleRate / FftSize;
-        const int band = bandForFrequency(frequency, sampleRate);
+        const int band = binBands[bin];
         if (band < 0)
             continue;
         const double magnitude = std::abs(values[bin]) / (FftSize / 2.0);
