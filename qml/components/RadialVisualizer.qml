@@ -3,6 +3,7 @@ import QtQuick
 Item {
     property var magnitudes: []
     property real strength: 0.85
+    property color visualColor: "#a78bfa"
     Canvas {
         id: canvas
         anchors.fill: parent
@@ -24,7 +25,7 @@ Item {
                 ctx.beginPath()
                 ctx.moveTo(cx + Math.cos(angle) * inner, cy + Math.sin(angle) * inner)
                 ctx.lineTo(cx + Math.cos(angle) * outer, cy + Math.sin(angle) * outer)
-                ctx.strokeStyle = "#a78bfa"
+                ctx.strokeStyle = visualColor
                 ctx.globalAlpha = 0.35 + value * 0.65
                 ctx.lineWidth = Math.max(2, Math.min(8, width / count * 0.55))
                 ctx.stroke()
