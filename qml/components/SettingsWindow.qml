@@ -18,13 +18,17 @@ Window {
     property int selectedMode: 0
     property bool fullScreenVisual: false
     property real visualStrength: 1.0
+    property color visualColor: "#a78bfa"
     signal modeSelected(int mode)
     signal fullScreenToggled(bool enabled)
     signal strengthChanged(real value)
+    signal colorSelected(color value)
 
     function selectMode(mode) {
-        selectedMode = mode
         modeSelected(mode)
+    }
+    function selectColor(value) {
+        colorSelected(value)
     }
 
     Column {
@@ -51,6 +55,21 @@ Window {
             }
         }
         Rectangle { width: parent.width; height: 1; color: "#403650" }
+        Text { text: "Cor sólida"; color: "#ddd5ef"; font.pixelSize: 16 }
+        Row {
+            spacing: 10
+            Repeater {
+                model: ["#268bff", "#ff4545", "#ffffff", "#37d66b", "#ffd629", "#a78bfa", "#22d3ee"]
+                delegate: Rectangle {
+                    required property string modelData
+                    width: 34; height: 34; radius: 17
+                    color: modelData
+                    border.width: root.visualColor.toString() === modelData ? 3 : 1
+                    border.color: root.visualColor.toString() === modelData ? "#f4efff" : "#6b607b"
+                    MouseArea { anchors.fill: parent; onClicked: root.selectColor(modelData) }
+                }
+            }
+        }
         Text { text: "Intensidade"; color: "#ddd5ef"; font.pixelSize: 16 }
         Row {
             width: parent.width; spacing: 12
