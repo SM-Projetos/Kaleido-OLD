@@ -35,7 +35,7 @@ Window {
 
     WaveformVisualizer {
         anchors.fill: parent
-        magnitudes: AudioEngine.spectrum
+        samples: AudioEngine.waveform
         strength: root.visualStrength
         opacity: root.fullScreenVisual ? 0.88 : 0.35
         visible: root.visualizerMode === 2
