@@ -17,11 +17,13 @@ Window {
     property bool settingsVisible: false
     property bool fullScreenVisual: false
     property real visualStrength: 1.0
+    property color visualColor: "#a78bfa"
 
     SpectrumVisualizer {
         anchors.fill: parent
         magnitudes: AudioEngine.spectrum
         strength: root.visualStrength
+        visualColor: root.visualColor
         opacity: root.visualizerMode === 0 ? (root.fullScreenVisual ? 0.88 : 0.28) : 0
         visible: root.visualizerMode === 0
     }
@@ -30,6 +32,7 @@ Window {
         anchors.fill: parent
         magnitudes: AudioEngine.spectrum
         strength: root.visualStrength
+        visualColor: root.visualColor
         opacity: root.fullScreenVisual ? 0.88 : 0.35
         visible: root.visualizerMode === 1
     }
@@ -38,6 +41,7 @@ Window {
         anchors.fill: parent
         samples: AudioEngine.waveform
         strength: root.visualStrength
+        visualColor: root.visualColor
         opacity: root.fullScreenVisual ? 0.88 : 0.35
         visible: root.visualizerMode === 2
     }
@@ -118,6 +122,8 @@ Window {
         selectedMode: root.visualizerMode
         fullScreenVisual: root.fullScreenVisual
         visualStrength: root.visualStrength
+        visualColor: root.visualColor
+        onColorSelected: function(color) { root.visualColor = color }
         onModeSelected: function(mode) { root.visualizerMode = mode }
         onFullScreenToggled: function(enabled) { root.fullScreenVisual = enabled }
         onStrengthChanged: function(value) { root.visualStrength = value }
