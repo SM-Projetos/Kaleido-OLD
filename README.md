@@ -45,7 +45,7 @@ Audio analysis uses QMediaPlayer, QAudioOutput, and QAudioBufferOutput. Qt's QAu
 
 Install dependencies:
 
-    sudo pacman -S --needed base-devel cmake qt6-base qt6-declarative qt6-multimedia taglib
+    sudo pacman -S --needed base-devel cmake qt6-base qt6-declarative qt6-multimedia qt6-shadertools taglib
 
 Clone and build:
 
