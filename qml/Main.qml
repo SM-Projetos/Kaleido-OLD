@@ -4,12 +4,13 @@ import "components"
 
 Window {
     id: root
-    width: 1920
-    height: 1080
-    minimumWidth: 1920
-    minimumHeight: 1080
-    maximumWidth: 1920
-    maximumHeight: 1080
+    readonly property real pixelScale: Screen.devicePixelRatio > 0 ? Screen.devicePixelRatio : 1.0
+    width: Math.round(1920 / root.pixelScale)
+    height: Math.round(1080 / root.pixelScale)
+    minimumWidth: Math.round(1920 / root.pixelScale)
+    minimumHeight: Math.round(1080 / root.pixelScale)
+    maximumWidth: Math.round(1920 / root.pixelScale)
+    maximumHeight: Math.round(1080 / root.pixelScale)
     visible: true
     title: qsTr("Kaleido Player")
     color: "#090812"
