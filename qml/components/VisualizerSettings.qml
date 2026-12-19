@@ -6,6 +6,8 @@ Rectangle {
     property bool fullScreenVisual: false
     property real visualStrength: 1.0
     signal modeSelected(int mode)
+    signal fullScreenToggled(bool enabled)
+    signal strengthChanged(real value)
     signal closeRequested()
 
     anchors.centerIn: parent
@@ -78,7 +80,7 @@ Rectangle {
                 }
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: root.fullScreenVisual = !root.fullScreenVisual
+                    onClicked: root.fullScreenToggled(!root.fullScreenVisual)
                 }
             }
         }
@@ -97,14 +99,14 @@ Rectangle {
                 color: "#484052"
                 anchors.verticalCenter: parent.verticalCenter
                 Rectangle {
-                    width: parent.width * root.visualStrength
+                    width: parent.width * (root.visualStrength / 1.5)
                     height: parent.height
                     radius: 3
                     color: "#a78bfa"
                 }
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: root.visualStrength = Math.max(0.2, Math.min(1.5, mouse.x / width * 1.5))
+                    onClicked: root.strengthChanged(Math.max(0.2, Math.min(1.5, mouse.x / width * 1.5)))
                 }
             }
         }
