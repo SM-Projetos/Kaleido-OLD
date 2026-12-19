@@ -12,7 +12,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_AUTOMOC ON)
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Quick Multimedia Test)
-find_package(PkgConfig REQUIRED)\npkg_check_modules(TAGLIB REQUIRED IMPORTED_TARGET taglib)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(TAGLIB REQUIRED IMPORTED_TARGET taglib)
 
 qt_add_executable(kaleido-player
     src/main.cpp
