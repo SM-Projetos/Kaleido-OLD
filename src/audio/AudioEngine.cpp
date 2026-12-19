@@ -49,6 +49,10 @@ AudioEngine::AudioEngine(QObject *parent)
     , m_audioOutput(this)
     , m_bufferOutput(this)
 {
+    m_waveformUpdateClock.start();
+    m_spectrumUpdateClock.start();
+    m_waveformSamples.reserve(4096);
+    m_sampleWindow.reserve(AudioSpectrumAnalyzer::FftSize * 2);
     m_player.setAudioOutput(&m_audioOutput);
     m_player.setAudioBufferOutput(&m_bufferOutput);
 
@@ -137,6 +141,10 @@ void AudioEngine::load(const QUrl &url)
     m_spectrum.fill(0.0f);
     m_sampleWindow.clear();
     m_waveformSamples.clear();
+    m_hasPublishedWaveform = true;
+    m_hasPublishedSpectrum = true;
+    m_waveformUpdateClock.restart();
+    m_spectrumUpdateClock.restart();
     emit waveformChanged();
     emit spectrumChanged();
     m_manualCover = false;
@@ -316,7 +324,11 @@ void AudioEngine::processBuffer(const QAudioBuffer &buffer)
     m_waveformSamples += mono;
     if (m_waveformSamples.size() > 4096)
         m_waveformSamples.remove(0, m_waveformSamples.size() - 4096);
-    emit waveformChanged();
+    if (!m_hasPublishedWaveform || m_waveformUpdateClock.elapsed() >= 33) {
+        m_hasPublishedWaveform = true;
+        m_waveformUpdateClock.restart();
+        emit waveformChanged();
+    }
     m_sampleWindow += mono;
     bool spectrumUpdated = false;
     while (m_sampleWindow.size() >= AudioSpectrumAnalyzer::FftSize) {
@@ -327,5 +339,9 @@ void AudioEngine::processBuffer(const QAudioBuffer &buffer)
         m_sampleWindow.remove(0, AudioSpectrumAnalyzer::FftSize / 4);
         spectrumUpdated = true;
     }
-    if (spectrumUpdated) emit spectrumChanged();
+    if (spectrumUpdated && (!m_hasPublishedSpectrum || m_spectrumUpdateClock.elapsed() >= 33)) {
+        m_hasPublishedSpectrum = true;
+        m_spectrumUpdateClock.restart();
+        emit spectrumChanged();
+    }
 }
