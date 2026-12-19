@@ -126,6 +126,8 @@ Window {
         fullScreenVisual: root.fullScreenVisual
         visualStrength: root.visualStrength
         onModeSelected: function(mode) { root.visualizerMode = mode }
+        onFullScreenToggled: function(enabled) { root.fullScreenVisual = enabled }
+        onStrengthChanged: function(value) { root.visualStrength = value }
         onCloseRequested: root.settingsVisible = false
     }
 
