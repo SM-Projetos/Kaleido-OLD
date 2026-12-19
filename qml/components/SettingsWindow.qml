@@ -28,7 +28,7 @@ Window {
     signal colorSelected(color value)
     signal colorModeSelected(string mode)
     signal paletteSelected(var palette)
-    signal colorSpeedChanged(real value)
+    signal colorSpeedEdited(real value)
 
     function selectMode(mode) { modeSelected(mode) }
     function selectColor(value) { colorSelected(value) }
@@ -48,7 +48,7 @@ Window {
     }
     function setSpeedAt(x, availableWidth) {
         if (availableWidth <= 0) return
-        colorSpeedChanged(0.05 + Math.max(0, Math.min(1, x / availableWidth)) * 0.75)
+        colorSpeedEdited(0.05 + Math.max(0, Math.min(1, x / availableWidth)) * 0.75)
     }
 
     Flickable {
