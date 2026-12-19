@@ -11,7 +11,7 @@ Item {
     property real colorPhase: 0
     property real phase: 0
     property int ribbonCount: 7
-    property int particlesPerRibbon: 24
+    property int particlesPerRibbon: 16
 
     function energyAt(index) {
         if (!magnitudes || magnitudes.length === 0) return 0
@@ -50,9 +50,12 @@ Item {
                 const amplitude = span * (0.035 + mids * 0.12) * root.strength
                 const phaseOffset = ribbon * 1.37
                 const color = ColorUtils.colorAt(lane, root.colorMode, root.visualColor, root.colorPalette, root.colorPhase).toString()
+                const particleColors = []
+                for (let colorIndex = 0; colorIndex < 8; ++colorIndex)
+                    particleColors.push(ColorUtils.colorAt((colorIndex / 7 + lane) / 2, root.colorMode, root.visualColor, root.colorPalette, root.colorPhase).toString())
                 ctx.beginPath()
-                for (let step = 0; step <= 80; ++step) {
-                    const t = step / 80
+                for (let step = 0; step <= 48; ++step) {
+                    const t = step / 48
                     const x = t * width
                     const y = centerY
                         + Math.sin(t * Math.PI * 2.2 + drift + phaseOffset) * amplitude
@@ -79,8 +82,8 @@ Item {
                     ctx.beginPath()
                     ctx.arc(x, y, radius, 0, Math.PI * 2)
                     ctx.globalAlpha = 0.25 + localEnergy * 0.65
-                    ctx.fillStyle = ColorUtils.colorAt((particle / root.particlesPerRibbon + lane) / 2, root.colorMode, root.visualColor, root.colorPalette, root.colorPhase).toString()
-                    ctx.shadowBlur = 4 + highs * 12
+                    ctx.fillStyle = particleColors[Math.min(7, Math.floor(particle / root.particlesPerRibbon * 8))]
+                    ctx.shadowBlur = 0
                     ctx.fill()
                 }
             }
