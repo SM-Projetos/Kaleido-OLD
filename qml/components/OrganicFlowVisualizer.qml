@@ -1,10 +1,14 @@
 import QtQuick
+import "ColorUtils.js" as ColorUtils
 
 Item {
     id: root
     property var magnitudes: []
     property real strength: 1.0
     property color visualColor: "#a78bfa"
+    property string colorMode: "solid"
+    property var colorPalette: ["#ff3b30", "#ffcc00", "#34c759"]
+    property real colorPhase: 0
     property real phase: 0
 
     Timer {
@@ -41,10 +45,11 @@ Item {
                     if (step === 0) ctx.moveTo(x, y)
                     else ctx.lineTo(x, y)
                 }
-                ctx.strokeStyle = root.visualColor
+                const color = ColorUtils.colorAt(lane / 5, root.colorMode, root.visualColor, root.colorPalette, root.colorPhase).toString()
+                ctx.strokeStyle = color
                 ctx.globalAlpha = 0.18 + lane * 0.075
                 ctx.lineWidth = 1.4 + lane * 0.45 + root.strength * 0.8
-                ctx.shadowColor = root.visualColor
+                ctx.shadowColor = color
                 ctx.shadowBlur = 7 + lane * 2
                 ctx.stroke()
             }
@@ -55,4 +60,7 @@ Item {
     onMagnitudesChanged: canvas.requestPaint()
     onStrengthChanged: canvas.requestPaint()
     onVisualColorChanged: canvas.requestPaint()
+    onColorModeChanged: canvas.requestPaint()
+    onColorPaletteChanged: canvas.requestPaint()
+    onColorPhaseChanged: canvas.requestPaint()
 }
