@@ -111,17 +111,9 @@ Window {
         }
     }
 
-    Rectangle {
-        anchors.fill: parent
-        color: "#090812"
-        opacity: 0.55
-        visible: root.settingsVisible
-        z: 90
-        MouseArea { anchors.fill: parent }
-    }
-
-    VisualizerSettings {
-        id: settings
+    SettingsWindow {
+        id: settingsWindow
+        mainWindow: root
         visible: root.settingsVisible
         selectedMode: root.visualizerMode
         fullScreenVisual: root.fullScreenVisual
@@ -129,7 +121,10 @@ Window {
         onModeSelected: function(mode) { root.visualizerMode = mode }
         onFullScreenToggled: function(enabled) { root.fullScreenVisual = enabled }
         onStrengthChanged: function(value) { root.visualStrength = value }
-        onCloseRequested: root.settingsVisible = false
+        onVisibleChanged: {
+            if (!visible)
+                root.settingsVisible = false
+        }
     }
 
     Item {
@@ -155,6 +150,7 @@ Window {
                 root.settingsVisible = !root.settingsVisible
                 event.accepted = true
             } else if (event.key === Qt.Key_Escape && root.settingsVisible) {
+                settingsWindow.visible = false
                 root.settingsVisible = false
                 event.accepted = true
             }
