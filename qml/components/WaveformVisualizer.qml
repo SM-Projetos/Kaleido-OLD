@@ -45,4 +45,5 @@ Item {
     }
     onSamplesChanged: canvas.requestPaint()
     onStrengthChanged: canvas.requestPaint()
+    onVisualColorChanged: canvas.requestPaint()
 }
