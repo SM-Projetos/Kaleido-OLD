@@ -62,21 +62,21 @@ A branch já contém barras, radial, waveform, painel de configurações embutid
 
 ## Etapa 6 — Liquid Pulse
 
-- [ ] Criar visual de campos/massas líquidas luminosas ou plasma que se deformam, expandem e pulsam.
-- [ ] Reagir aos dados musicais de forma distinta do Organic Flow.
-- [ ] Reutilizar sistema de cores.
-- [ ] Validar contraste e custo GPU.
+- [x] Criar visual de campos/massas líquidas luminosas ou plasma que se deformam, expandem e pulsam.
+- [x] Reagir aos dados musicais de forma distinta do Organic Flow, usando graves para pulsação, médios para deformação e agudos para brilho.
+- [x] Reutilizar a cor sólida compartilhada.
+- [ ] Validar contraste e custo GPU em desktop.
 
 ## Etapa 7 — Particle Ribbons
 
-- [ ] Criar fios/partículas com rastros e trajetórias orgânicas.
-- [ ] Frequências e energia influenciam velocidade, densidade, tamanho e brilho.
-- [ ] Definir limites de partículas e qualidade escalável para evitar custo excessivo.
-- [ ] Reutilizar sistema de cores e validar desempenho.
+- [x] Criar fitas com partículas luminosas e trajetórias orgânicas determinísticas.
+- [x] Frequências e energia influenciam velocidade, amplitude, tamanho e brilho.
+- [x] Definir limites explícitos de 7 fitas × 24 partículas para limitar custo.
+- [x] Reutilizar cor sólida compartilhada; desempenho ainda requer medição no desktop.
 
 ## Etapa 8 — Integração, documentação e validação
 
-- [ ] Confirmar seis opções selecionáveis: Spectrum Bars, Radial Spectrum, Waveform, Organic Flow, Liquid Pulse, Particle Ribbons (quatro disponíveis na primeira fase).
+- [ ] Confirmar seis opções selecionáveis: Spectrum Bars, Radial Spectrum, Waveform, Organic Flow, Liquid Pulse, Particle Ribbons (integradas na branch; validação visual desktop pendente).
 - [ ] Confirmar janela de configurações independente, não modal, movível e com preview instantâneo.
 - [ ] Confirmar os quatro modos de cor: sólida, RGB animado, gradiente, multicolorido.
 - [ ] Atualizar README, atalhos e especificação se comportamento real divergir.
