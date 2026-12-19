@@ -188,7 +188,7 @@ Window {
         onColorSelected: function(color) { root.visualColor = color }
         onColorModeSelected: function(mode) { root.colorMode = mode }
         onPaletteSelected: function(palette) { root.colorPalette = palette }
-        onColorSpeedChanged: function(value) { root.colorSpeed = value }
+        onColorSpeedEdited: function(value) { root.colorSpeed = value }
         onModeSelected: function(mode) { root.visualizerMode = mode }
         onFullScreenToggled: function(enabled) { root.fullScreenVisual = enabled }
         onStrengthChanged: function(value) { root.visualStrength = value }
