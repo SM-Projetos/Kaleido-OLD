@@ -1,10 +1,14 @@
 import QtQuick
+import "ColorUtils.js" as ColorUtils
 
 Item {
     id: root
     property var magnitudes: []
     property real strength: 1.0
     property color visualColor: "#a78bfa"
+    property string colorMode: "solid"
+    property var colorPalette: ["#ff3b30", "#ffcc00", "#34c759"]
+    property real colorPhase: 0
     property real phase: 0
     property int ribbonCount: 7
     property int particlesPerRibbon: 24
@@ -44,6 +48,7 @@ Item {
                 const centerY = height * (0.18 + lane * 0.64)
                 const amplitude = span * (0.035 + mids * 0.12) * root.strength
                 const phaseOffset = ribbon * 1.37
+                const color = ColorUtils.colorAt(lane, root.colorMode, root.visualColor, root.colorPalette, root.colorPhase).toString()
                 ctx.beginPath()
                 for (let step = 0; step <= 80; ++step) {
                     const t = step / 80
@@ -54,10 +59,10 @@ Item {
                     if (step === 0) ctx.moveTo(x, y)
                     else ctx.lineTo(x, y)
                 }
-                ctx.strokeStyle = root.visualColor
+                ctx.strokeStyle = color
                 ctx.globalAlpha = 0.10 + mids * 0.22
                 ctx.lineWidth = 1.1 + bass * 2.2
-                ctx.shadowColor = root.visualColor
+                ctx.shadowColor = color
                 ctx.shadowBlur = 5 + highs * 12
                 ctx.stroke()
                 for (let particle = 0; particle < root.particlesPerRibbon; ++particle) {
@@ -73,7 +78,7 @@ Item {
                     ctx.beginPath()
                     ctx.arc(x, y, radius, 0, Math.PI * 2)
                     ctx.globalAlpha = 0.25 + localEnergy * 0.65
-                    ctx.fillStyle = root.visualColor
+                    ctx.fillStyle = ColorUtils.colorAt((particle / root.particlesPerRibbon + lane) / 2, root.colorMode, root.visualColor, root.colorPalette, root.colorPhase).toString()
                     ctx.shadowBlur = 4 + highs * 12
                     ctx.fill()
                 }
@@ -85,4 +90,7 @@ Item {
     onMagnitudesChanged: canvas.requestPaint()
     onStrengthChanged: canvas.requestPaint()
     onVisualColorChanged: canvas.requestPaint()
+    onColorModeChanged: canvas.requestPaint()
+    onColorPaletteChanged: canvas.requestPaint()
+    onColorPhaseChanged: canvas.requestPaint()
 }
