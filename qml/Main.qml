@@ -37,6 +37,24 @@ Window {
         visible: root.visualizerMode === 1
     }
 
+    LiquidPulseVisualizer {
+        anchors.fill: parent
+        magnitudes: AudioEngine.spectrum
+        strength: root.visualStrength
+        visualColor: root.visualColor
+        opacity: root.fullScreenVisual ? 0.88 : 0.35
+        visible: root.visualizerMode === 4
+    }
+
+    ParticleRibbonsVisualizer {
+        anchors.fill: parent
+        magnitudes: AudioEngine.spectrum
+        strength: root.visualStrength
+        visualColor: root.visualColor
+        opacity: root.fullScreenVisual ? 0.88 : 0.35
+        visible: root.visualizerMode === 5
+    }
+
     OrganicFlowVisualizer {
         anchors.fill: parent
         magnitudes: AudioEngine.spectrum
@@ -156,10 +174,10 @@ Window {
                 AudioEngine.seekBy(-5000)
                 event.accepted = true
             } else if (event.key === Qt.Key_V && (event.modifiers & Qt.ShiftModifier)) {
-                root.visualizerMode = (root.visualizerMode + 3) % 4
+                root.visualizerMode = (root.visualizerMode + 5) % 6
                 event.accepted = true
             } else if (event.key === Qt.Key_V) {
-                root.visualizerMode = (root.visualizerMode + 1) % 4
+                root.visualizerMode = (root.visualizerMode + 1) % 6
                 event.accepted = true
             } else if (event.key === Qt.Key_C) {
                 root.settingsVisible = !root.settingsVisible
