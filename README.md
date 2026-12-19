@@ -15,7 +15,7 @@ Kaleido is a minimalist, audio-reactive visualizer for creating music videos fro
 - LRC timestamps synchronize the active line with playback; the lyric list scrolls to keep the current line near the center.
 - Render 48 logarithmically spaced frequency bands in Qt Quick.
 - Switch between vertical bars, circular spectrum, and a full-screen waveform visualizer driven by decoded audio samples.
-- Open an in-app visual settings panel to select a style, enable full-screen visualization, and adjust intensity.
+- Open a separate, non-modal settings window to select a style, enable full-screen visualization, and adjust intensity; changes update the main window immediately.
 - Frameless window, initially sized to Full HD 1920×1080 (16:9).
 - Invisible keyboard shortcuts:
   - **Space** — toggle playback and pause.
@@ -76,7 +76,8 @@ You can drop multiple assets in one action. Each recognized file updates its cor
 ## Project documentation
 
 - [Approved design specification](docs/superpowers/specs/2026-12-18-audio-visualizer-design.md)
-- [Implementation plan](docs/superpowers/plans/2026-12-18-audio-visualizer-core.md)
+- [Implementation plan (core)](docs/superpowers/plans/2026-12-18-audio-visualizer-core.md)
+- [New visualizers, color modes, and independent settings window plan](docs/superpowers/plans/2026-12-19-organic-visualizers-colors-settings.md)
 - [Contributing guide](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 
