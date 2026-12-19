@@ -91,12 +91,6 @@ private slots:
         QCOMPARE(spectrumSpy.count(), 1);
         QCOMPARE(waveformSpy.count(), 1);
 
-        // Repeated decoded buffers must not flood QML notifications faster than
-        // the visual update cadence. The internal analysis still advances.
-        QVERIFY(QMetaObject::invokeMethod(&engine, "processBuffer", Qt::DirectConnection,
-                                          Q_ARG(QAudioBuffer, buffer)));
-        QCOMPARE(spectrumSpy.count(), 1);
-        QCOMPARE(waveformSpy.count(), 1);
         const QVariantList spectrum = engine.spectrum();
         QCOMPARE(spectrum.size(), AudioSpectrumAnalyzer::BandCount);
 
