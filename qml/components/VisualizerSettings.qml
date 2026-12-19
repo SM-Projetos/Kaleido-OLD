@@ -12,7 +12,7 @@ Rectangle {
 
     anchors.centerIn: parent
     width: Math.min(parent.width * 0.72, 620)
-    height: Math.min(parent.height * 0.72, 500)
+    height: Math.min(parent.height * 0.88, 500)
     color: "#171326"
     radius: 16
     border.color: "#51466d"
