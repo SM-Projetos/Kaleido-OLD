@@ -60,7 +60,7 @@ Window {
                 width: parent.width
             }
             Repeater {
-                model: ["Spectrum Bars", "Radial Spectrum", "Waveform", "Organic Flow"]
+                model: ["Spectrum Bars", "Radial Spectrum", "Waveform", "Organic Flow", "Liquid Pulse", "Particle Ribbons"]
                 delegate: Rectangle {
                     required property string modelData
                     required property int index
