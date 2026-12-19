@@ -3,6 +3,7 @@ import QtQuick
 Item {
     property var samples: []
     property real strength: 1.0
+    property color visualColor: "#a78bfa"
     Canvas {
         id: canvas
         anchors.fill: parent
@@ -24,11 +25,11 @@ Item {
             ctx.lineTo(width, mid)
             ctx.lineTo(0, mid)
             ctx.closePath()
-            ctx.fillStyle = "#a78bfa"
+            ctx.fillStyle = visualColor
             ctx.globalAlpha = 0.22
             ctx.fill()
             ctx.globalAlpha = 0.9
-            ctx.strokeStyle = "#c4b5fd"
+            ctx.strokeStyle = visualColor
             ctx.lineWidth = Math.max(2, height * 0.003)
             ctx.beginPath()
             for (let i = 0; i < count; ++i) {
