@@ -1,40 +1,50 @@
 # Kaleido
 
-Kaleido is a minimalist, audio-reactive visualizer for creating music videos from local audio files. It is designed to be captured by external recording software: the application window shows the visualization only, without conventional media-player controls or track metadata.
+Kaleido is a minimalist, audio-reactive visualizer for creating music videos from local audio files. It is designed to be captured by external recording software, with album artwork and scrolling synchronized lyrics alongside the spectrum visualization.
 
-> **Development status:** early development. The automated Linux CI builds the project, smoke-tests QML startup, and runs unit tests. The initial desktop test on CachyOS confirmed the minimalist presentation, spectrum animation, and keyboard shortcuts. Further desktop/backend, codec, and capture-workflow validation remains ongoing.
+> **Development status:** early development. Automated Linux CI builds the project, smoke-tests QML startup, and runs unit tests. The initial desktop test on CachyOS confirmed the minimalist presentation, spectrum animation, and keyboard shortcuts. Artwork and lyrics layout/sync are under implementation and require desktop validation.
 
 ## Features
 
 - Play a local audio file by dragging it into the application window.
-- Drop another file to replace the current track.
-- Analyze decoded audio samples using a radix-2 FFT and Hann window.
+- Drop another audio file to replace the current track.
+- Automatically display embedded album art when Qt Multimedia's backend exposes it.
+- Read embedded unsynchronized lyrics from supported audio metadata through TagLib.
+- Drag a separate cover image or lyric file into the window to override embedded content.
+- Accept common audio formats, cover image formats, plain text lyrics, and timestamped LRC lyrics.
+- LRC timestamps synchronize the active line with playback; the lyric list scrolls to keep the current line near the center.
 - Render 48 logarithmically spaced frequency bands in Qt Quick.
+- Switch between vertical bars, circular spectrum, waveform, Organic Flow, Liquid Pulse, and Particle Ribbons, each with a distinct audio-reactive rendering.
+- Choose solid color presets (blue, red, white, green, yellow, violet, cyan) shared by the current visualizers.
+- Use a separate non-modal settings window; changes are reflected immediately while audio plays. RGB cycling, custom gradients, and simultaneous multicolor palettes remain planned next stages.
 - Frameless window, initially sized to Full HD 1920×1080 (16:9).
 - Invisible keyboard shortcuts:
   - **Space** — toggle playback and pause.
   - **Right Arrow** — seek forward 5 seconds.
   - **Left Arrow** — seek backward 5 seconds.
+  - **V** — cycle to the next visualizer.
+  - **Shift + V** — cycle to the previous visualizer.
+  - **C** — open or close the separate settings window.
+  - **Esc** — close the settings window.
 
-The visual composition intentionally excludes buttons, track names, metadata, playback position, duration, progress bars, volume controls, and status text.
+The visual composition excludes conventional playback controls, track metadata, progress bars, volume controls, and status text.
 
 ## Technology
 
 - C++17
-- Qt 6.8 or newer
-- Qt Quick / QML
-- Qt Multimedia
+- Qt 6.8 or newer (Qt Quick / QML / Multimedia)
+- TagLib for embedded audio tags
 - CMake 3.21 or newer
 - Qt Test
 
-The audio analysis uses `QMediaPlayer`, `QAudioOutput`, and `QAudioBufferOutput`. Qt's `QAudioBufferOutput` requires Qt 6.8 or newer and the FFmpeg multimedia backend. Actual file-format support depends on the Qt backend and codecs available at runtime.
+Audio analysis uses `QMediaPlayer`, `QAudioOutput`, and `QAudioBufferOutput`. Qt's `QAudioBufferOutput` requires Qt 6.8+ and the FFmpeg multimedia backend. File support and embedded cover extraction depend on Qt Multimedia's configured backend and codecs. TagLib reads common audio tag containers; lyric tags vary by file format and tagging software.
 
 ## Build on Arch Linux / CachyOS
 
-Install the build dependencies:
+Install dependencies:
 
 ```bash
-sudo pacman -S --needed base-devel cmake qt6-base qt6-declarative qt6-multimedia
+sudo pacman -S --needed base-devel cmake qt6-base qt6-declarative qt6-multimedia taglib
 ```
 
 Clone and build:
@@ -45,34 +55,30 @@ cd Kaleido
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --parallel
 ctest --test-dir build --output-on-failure
-```
-
-Run:
-
-```bash
 ./build/kaleido-player
 ```
 
-To start playback, drag a supported local audio file onto the application window.
+## Drag-and-drop input
 
-## Build on other Linux distributions
+- Audio: MP3, FLAC, WAV, OGG, Opus, M4A, AAC, WMA, AIFF.
+- Artwork: JPG/JPEG, PNG, WebP, BMP.
+- Lyrics: LRC or TXT.
 
-Install a C++17 compiler, CMake 3.21+, and Qt 6.8+ development packages including Qt Quick, Qt Multimedia, and Qt Test. Then run the same CMake commands shown above.
+You can drop multiple assets in one action. Each recognized file updates its corresponding part of the display; dropping an audio track loads its embedded artwork/lyrics first, and separately dropped art or lyrics overrides those values. For best matching, drop the audio first and then the companion cover/LRC files.
 
-The GitHub Actions workflow provides an Ubuntu-based build and test environment. A successful CI run does not replace testing with the multimedia backend and codecs installed on the target desktop.
+## Known limitations
 
-## Design constraints and known limitations
-
-- The application is intended to display only the audio visualization.
-- The initial window size is 1920×1080 (16:9). The desktop window manager may resize or maximize it to the available screen dimensions when the user requests that behavior.
-- Audio playback and decoding depend on Qt Multimedia's configured backend and available codecs.
-- Initial desktop testing has been performed on CachyOS; broader KDE Plasma Wayland/X11 behavior and other Linux environments still require validation.
-- Video recording is expected to be performed by external capture software; built-in recording is not part of the current scope.
+- The current lyric synchronizer uses timestamps in LRC-style text. Untimed embedded lyrics and TXT files are displayed as text without active-line timing.
+- Embedded cover extraction depends on Qt Multimedia's metadata backend; a separate image file is a reliable manual override.
+- The window opens at 1920×1080 (16:9), but the desktop window manager can resize or maximize it.
+- Backend codec support and actual capture workflow need validation on the target desktop.
+- Video recording is performed by external capture software; built-in recording is not in scope.
 
 ## Project documentation
 
 - [Approved design specification](docs/superpowers/specs/2026-12-18-audio-visualizer-design.md)
-- [Implementation plan](docs/superpowers/plans/2026-12-18-audio-visualizer-core.md)
+- [Implementation plan (core)](docs/superpowers/plans/2026-12-18-audio-visualizer-core.md)
+- [New visualizers, color modes, and independent settings window plan](docs/superpowers/plans/2026-12-19-organic-visualizers-colors-settings.md)
 - [Contributing guide](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 

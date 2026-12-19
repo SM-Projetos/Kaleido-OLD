@@ -12,6 +12,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_AUTOMOC ON)
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Quick Multimedia Test)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(TAGLIB REQUIRED IMPORTED_TARGET taglib)
 
 qt_add_executable(kaleido-player
     src/main.cpp
@@ -24,6 +26,12 @@ qt_add_resources(kaleido-player "qml"
     FILES
         qml/Main.qml
         qml/components/SpectrumVisualizer.qml
+        qml/components/RadialVisualizer.qml
+        qml/components/WaveformVisualizer.qml
+        qml/components/OrganicFlowVisualizer.qml
+        qml/components/LiquidPulseVisualizer.qml
+        qml/components/ParticleRibbonsVisualizer.qml
+        qml/components/SettingsWindow.qml
 )
 
 target_include_directories(kaleido-player PRIVATE src)
@@ -31,6 +39,7 @@ target_link_libraries(kaleido-player
     PRIVATE
         Qt6::Quick
         Qt6::Multimedia
+        PkgConfig::TAGLIB
 )
 target_compile_options(kaleido-player PRIVATE
     $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall>
@@ -59,7 +68,7 @@ qt_add_executable(AudioEngineTest
     src/audio/AudioSpectrumAnalyzer.cpp
 )
 target_include_directories(AudioEngineTest PRIVATE src)
-target_link_libraries(AudioEngineTest PRIVATE Qt6::Test Qt6::Multimedia)
+target_link_libraries(AudioEngineTest PRIVATE Qt6::Test Qt6::Multimedia PkgConfig::TAGLIB)
 target_compile_options(AudioEngineTest PRIVATE
     $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall>
     $<$<CXX_COMPILER_ID:GNU,Clang>:-Wextra>

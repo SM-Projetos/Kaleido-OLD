@@ -4,6 +4,7 @@
 #include <QAudioFormat>
 #include <QMetaObject>
 #include <QSignalSpy>
+#include <QTemporaryFile>
 #include <cmath>
 #include <cstring>
 #include <limits>
@@ -34,6 +35,28 @@ private slots:
     {
         QCOMPARE(AudioEngine::clampPosition(1000, std::numeric_limits<qint64>::max(), 20000), 20000);
         QCOMPARE(AudioEngine::clampPosition(1000, std::numeric_limits<qint64>::min(), 20000), 0);
+    }
+
+    void parsesTimestampedLrcAndPlainTextLyrics()
+    {
+        QTemporaryFile lyricsFile;
+        QVERIFY(lyricsFile.open());
+        const QByteArray lyrics = "[00:01.20]Primeira linha\n[00:04.50]Segunda linha\n";
+        QCOMPARE(lyricsFile.write(lyrics), lyrics.size());
+        lyricsFile.flush();
+
+        AudioEngine engine;
+        QSignalSpy lyricsSpy(&engine, &AudioEngine::lyricsChanged);
+        QVERIFY(lyricsSpy.isValid());
+        engine.loadLyrics(QUrl::fromLocalFile(lyricsFile.fileName()));
+
+        QCOMPARE(lyricsSpy.count(), 1);
+        const QVariantList lines = engine.lyricLines();
+        QCOMPARE(lines.size(), 2);
+        QCOMPARE(lines[0].toMap().value("text").toString(), QStringLiteral("Primeira linha"));
+        QCOMPARE(lines[0].toMap().value("time").toLongLong(), 1200);
+        QCOMPARE(lines[1].toMap().value("text").toString(), QStringLiteral("Segunda linha"));
+        QCOMPARE(lines[1].toMap().value("time").toLongLong(), 4500);
     }
 
     void decodedFloatBufferUpdatesSpectrum()
@@ -71,6 +94,9 @@ private slots:
         const int band = AudioSpectrumAnalyzer::bandForFrequency(frequency, sampleRate);
         QVERIFY(band >= 0);
         QVERIFY(spectrum[band].toFloat() > 0.0f);
+        const QVariantList waveform = engine.waveform();
+        QCOMPARE(waveform.size(), 160);
+        QVERIFY(waveform[0].toFloat() >= -1.0f && waveform[0].toFloat() <= 1.0f);
     }
 };
 
