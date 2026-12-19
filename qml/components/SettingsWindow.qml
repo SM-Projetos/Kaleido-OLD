@@ -41,7 +41,7 @@ Window {
             color: "#aaa1bd"; font.pixelSize: 14; wrapMode: Text.Wrap; width: parent.width
         }
         Repeater {
-            model: ["Spectrum Bars", "Radial Spectrum", "Waveform"]
+            model: ["Spectrum Bars", "Radial Spectrum", "Waveform", "Organic Flow"]
             delegate: Rectangle {
                 required property string modelData
                 required property int index
