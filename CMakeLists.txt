@@ -11,7 +11,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_AUTOMOC ON)
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS Quick Multimedia Test)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Quick Multimedia Test ShaderTools)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(TAGLIB REQUIRED IMPORTED_TARGET taglib)
 
@@ -33,6 +33,14 @@ qt_add_resources(kaleido-player "qml"
         qml/components/LiquidPulseVisualizer.qml
         qml/components/ParticleRibbonsVisualizer.qml
         qml/components/SettingsWindow.qml
+)
+
+qt_add_shaders(kaleido-player "kaleido_shaders"
+    PREFIX "/shaders"
+    FILES
+        shaders/organicflow.frag
+        shaders/liquidpulse.frag
+        shaders/particleribbons.frag
 )
 
 target_include_directories(kaleido-player PRIVATE src)
