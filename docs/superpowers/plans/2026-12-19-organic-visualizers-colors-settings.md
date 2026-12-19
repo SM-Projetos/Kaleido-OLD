@@ -6,7 +6,7 @@
 
 ## Estado inicial observado
 
-A branch já contém barras, radial, waveform, painel de configurações embutido, capa/letras e dados de waveform. A janela de configurações ainda precisa ser separada. Os três visualizadores orgânicos, cores compartilhadas e janela independente são novos requisitos. CI e validação de desktop devem ser consultados antes de declarar qualquer estado.
+Estado após esta etapa: os seis visualizadores estão integrados; a janela de configurações independente e o sistema compartilhado de quatro modos de cor estão implementados. O tamanho físico Full HD foi fixado na janela principal. O build, o smoke test de inicialização QML e os testes unitários passaram no GitHub Actions; a validação visual e de gerenciamento de janelas no CachyOS/KDE ainda depende de teste local.
 
 ## Princípios
 
@@ -21,7 +21,7 @@ A branch já contém barras, radial, waveform, painel de configurações embutid
 
 ## Etapa 1 — Revisão e base de estado visual
 
-- [ ] Verificar build, CI recente e arquivos QML/C++ existentes.
+- [x] Verificar build, CI recente e arquivos QML/C++ existentes.
 - [x] Definir estado/configuração compartilhada para visualizador, modo de cor, cor sólida, paleta, velocidade RGB, intensidade e tela cheia.
 - [ ] Validar valores permitidos e defaults.
 - [ ] Testar ciclo dos três visualizadores atuais e manter comportamento existente.
@@ -34,12 +34,12 @@ A branch já contém barras, radial, waveform, painel de configurações embutid
 - [ ] Reabrir mantém configurações de sessão.
 - [x] Conectar seleção de visualizador, intensidade e cor sólida a estado compartilhado; alterações aplicadas imediatamente, sem botão Apply.
 - [x] Remover o painel embutido da Main e registrar SettingsWindow.qml no CMake (o arquivo antigo ainda existe no repositório, mas não é usado).
-- [ ] Smoke test QML para criação, abertura/fechamento e sincronização básica de estado.
+- [x] Smoke test QML de inicialização da aplicação passou; abertura/fechamento manual da janela de configurações ainda requer validação desktop.
 
 ## Etapa 3 — Sistema de cores compartilhado
 
-- [ ] Definir paletas e modo solid, rgbCycle, gradient, multiColor (solid está parcialmente implementado; modos animados e multicoloridos pendentes).
-- [x] Cor sólida com presets azul, vermelho, branco, verde, amarelo, roxo e ciano; seletor custom ainda pendente.
+- [x] Definir modos solid, rgbCycle, gradient e multiColor com estado compartilhado.
+- [x] Cor sólida com presets azul, vermelho, branco, verde, amarelo, roxo e ciano, além de entrada HEX personalizada.
 - [x] RGB percorre cores suavemente, com velocidade ajustável e sem flashes/cortes abruptos por interpolação contínua de matiz.
 - [x] Gradiente permite duas ou mais cores e interpolação suave.
 - [x] Multicolorido distribui simultaneamente várias cores da paleta pelas partes/camadas dos visualizadores.
@@ -76,12 +76,12 @@ A branch já contém barras, radial, waveform, painel de configurações embutid
 
 ## Etapa 8 — Integração, documentação e validação
 
-- [ ] Confirmar seis opções selecionáveis: Spectrum Bars, Radial Spectrum, Waveform, Organic Flow, Liquid Pulse, Particle Ribbons (integradas na branch; validação visual desktop pendente).
+- [x] Integrar as seis opções selecionáveis: Spectrum Bars, Radial Spectrum, Waveform, Organic Flow, Liquid Pulse e Particle Ribbons; validação visual desktop pendente.
 - [ ] Confirmar janela de configurações independente, não modal, movível e com preview instantâneo.
 - [x] Implementar os quatro modos de cor; validação visual e de CI ainda pendente.
-- [ ] Atualizar README, atalhos e especificação se comportamento real divergir.
-- [ ] Build + testes + CI; executar nesta branch e registrar o resultado antes de declarar a etapa validada.
-- [ ] Teste manual no CachyOS/KDE, Wayland e X11, incluindo duas janelas e monitor externo quando disponível.
+- [x] Atualizar README e especificação para os modos de cor e a janela Full HD.
+- [x] Build, smoke test QML e testes unitários passaram no GitHub Actions (run 50506298612).
+- [ ] Teste manual no CachyOS/KDE, Wayland e X11, incluindo duas janelas e monitor externo quando disponível; ainda não executado.
 - [ ] Reportar pendências sem alegar que testes manuais foram feitos remotamente.
 
 ## Etapa adicional — janela principal Full HD fixa
