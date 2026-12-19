@@ -33,76 +33,104 @@ Window {
         onTriggered: root.colorPhase = (root.colorPhase + root.colorSpeed * interval / 1000) % 1
     }
 
-    SpectrumVisualizer {
+    Loader {
+        id: activeVisualizer
         anchors.fill: parent
-        magnitudes: AudioEngine.spectrum
-        strength: root.visualStrength
-        visualColor: root.visualColor
-        colorMode: root.colorMode
-        colorPalette: root.colorPalette
-        colorPhase: root.colorPhase
-        opacity: root.visualizerMode === 0 ? (root.fullScreenVisual ? 0.88 : 0.28) : 0
-        visible: root.visualizerMode === 0
+        sourceComponent: {
+            switch (root.visualizerMode) {
+            case 0: return spectrumVisualizerComponent
+            case 1: return radialVisualizerComponent
+            case 2: return waveformVisualizerComponent
+            case 3: return organicFlowVisualizerComponent
+            case 4: return liquidPulseVisualizerComponent
+            case 5: return particleRibbonsVisualizerComponent
+            default: return spectrumVisualizerComponent
+            }
+        }
     }
 
-    RadialVisualizer {
-        anchors.fill: parent
-        magnitudes: AudioEngine.spectrum
-        strength: root.visualStrength
-        visualColor: root.visualColor
-        colorMode: root.colorMode
-        colorPalette: root.colorPalette
-        colorPhase: root.colorPhase
-        opacity: root.fullScreenVisual ? 0.88 : 0.35
-        visible: root.visualizerMode === 1
+    Component {
+        id: spectrumVisualizerComponent
+        SpectrumVisualizer {
+            anchors.fill: parent
+            magnitudes: AudioEngine.spectrum
+            strength: root.visualStrength
+            visualColor: root.visualColor
+            colorMode: root.colorMode
+            colorPalette: root.colorPalette
+            colorPhase: root.colorPhase
+            opacity: root.fullScreenVisual ? 0.88 : 0.28
+        }
     }
 
-    LiquidPulseVisualizer {
-        anchors.fill: parent
-        magnitudes: AudioEngine.spectrum
-        strength: root.visualStrength
-        visualColor: root.visualColor
-        colorMode: root.colorMode
-        colorPalette: root.colorPalette
-        colorPhase: root.colorPhase
-        opacity: root.fullScreenVisual ? 0.88 : 0.35
-        visible: root.visualizerMode === 4
+    Component {
+        id: radialVisualizerComponent
+        RadialVisualizer {
+            anchors.fill: parent
+            magnitudes: AudioEngine.spectrum
+            strength: root.visualStrength
+            visualColor: root.visualColor
+            colorMode: root.colorMode
+            colorPalette: root.colorPalette
+            colorPhase: root.colorPhase
+            opacity: root.fullScreenVisual ? 0.88 : 0.35
+        }
     }
 
-    ParticleRibbonsVisualizer {
-        anchors.fill: parent
-        magnitudes: AudioEngine.spectrum
-        strength: root.visualStrength
-        visualColor: root.visualColor
-        colorMode: root.colorMode
-        colorPalette: root.colorPalette
-        colorPhase: root.colorPhase
-        opacity: root.fullScreenVisual ? 0.88 : 0.35
-        visible: root.visualizerMode === 5
+    Component {
+        id: waveformVisualizerComponent
+        WaveformVisualizer {
+            anchors.fill: parent
+            samples: AudioEngine.waveform
+            strength: root.visualStrength
+            visualColor: root.visualColor
+            colorMode: root.colorMode
+            colorPalette: root.colorPalette
+            colorPhase: root.colorPhase
+            opacity: root.fullScreenVisual ? 0.88 : 0.35
+        }
     }
 
-    OrganicFlowVisualizer {
-        anchors.fill: parent
-        magnitudes: AudioEngine.spectrum
-        strength: root.visualStrength
-        visualColor: root.visualColor
-        colorMode: root.colorMode
-        colorPalette: root.colorPalette
-        colorPhase: root.colorPhase
-        opacity: root.fullScreenVisual ? 0.88 : 0.35
-        visible: root.visualizerMode === 3
+    Component {
+        id: organicFlowVisualizerComponent
+        OrganicFlowVisualizer {
+            anchors.fill: parent
+            magnitudes: AudioEngine.spectrum
+            strength: root.visualStrength
+            visualColor: root.visualColor
+            colorMode: root.colorMode
+            colorPalette: root.colorPalette
+            colorPhase: root.colorPhase
+            opacity: root.fullScreenVisual ? 0.88 : 0.35
+        }
     }
 
-    WaveformVisualizer {
-        anchors.fill: parent
-        samples: AudioEngine.waveform
-        strength: root.visualStrength
-        visualColor: root.visualColor
-        colorMode: root.colorMode
-        colorPalette: root.colorPalette
-        colorPhase: root.colorPhase
-        opacity: root.fullScreenVisual ? 0.88 : 0.35
-        visible: root.visualizerMode === 2
+    Component {
+        id: liquidPulseVisualizerComponent
+        LiquidPulseVisualizer {
+            anchors.fill: parent
+            magnitudes: AudioEngine.spectrum
+            strength: root.visualStrength
+            visualColor: root.visualColor
+            colorMode: root.colorMode
+            colorPalette: root.colorPalette
+            colorPhase: root.colorPhase
+            opacity: root.fullScreenVisual ? 0.88 : 0.35
+        }
+    }
+
+    Component {
+        id: particleRibbonsVisualizerComponent
+        ParticleRibbonsVisualizer {
+            anchors.fill: parent
+            magnitudes: AudioEngine.spectrum
+            strength: root.visualStrength
+            visualColor: root.visualColor
+            colorMode: root.colorMode
+            colorPalette: root.colorPalette
+            colorPhase: root.colorPhase
+            opacity: root.fullScreenVisual ? 0.88 : 0.35
+        }
     }
 
     Row {
