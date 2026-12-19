@@ -6,8 +6,10 @@ Window {
     id: root
     width: 1920
     height: 1080
-    minimumWidth: 960
-    minimumHeight: 540
+    minimumWidth: 1920
+    minimumHeight: 1080
+    maximumWidth: 1920
+    maximumHeight: 1080
     visible: true
     title: qsTr("Kaleido Player")
     color: "#090812"
@@ -18,12 +20,26 @@ Window {
     property bool fullScreenVisual: false
     property real visualStrength: 1.0
     property color visualColor: "#a78bfa"
+    property string colorMode: "solid"
+    property var colorPalette: ["#ff3b30", "#ffcc00", "#34c759"]
+    property real colorSpeed: 0.18
+    property real colorPhase: 0
+
+    Timer {
+        interval: 33
+        repeat: true
+        running: root.colorMode === "rgbCycle"
+        onTriggered: root.colorPhase = (root.colorPhase + root.colorSpeed * interval / 1000) % 1
+    }
 
     SpectrumVisualizer {
         anchors.fill: parent
         magnitudes: AudioEngine.spectrum
         strength: root.visualStrength
         visualColor: root.visualColor
+        colorMode: root.colorMode
+        colorPalette: root.colorPalette
+        colorPhase: root.colorPhase
         opacity: root.visualizerMode === 0 ? (root.fullScreenVisual ? 0.88 : 0.28) : 0
         visible: root.visualizerMode === 0
     }
@@ -33,6 +49,9 @@ Window {
         magnitudes: AudioEngine.spectrum
         strength: root.visualStrength
         visualColor: root.visualColor
+        colorMode: root.colorMode
+        colorPalette: root.colorPalette
+        colorPhase: root.colorPhase
         opacity: root.fullScreenVisual ? 0.88 : 0.35
         visible: root.visualizerMode === 1
     }
@@ -42,6 +61,9 @@ Window {
         magnitudes: AudioEngine.spectrum
         strength: root.visualStrength
         visualColor: root.visualColor
+        colorMode: root.colorMode
+        colorPalette: root.colorPalette
+        colorPhase: root.colorPhase
         opacity: root.fullScreenVisual ? 0.88 : 0.35
         visible: root.visualizerMode === 4
     }
@@ -51,6 +73,9 @@ Window {
         magnitudes: AudioEngine.spectrum
         strength: root.visualStrength
         visualColor: root.visualColor
+        colorMode: root.colorMode
+        colorPalette: root.colorPalette
+        colorPhase: root.colorPhase
         opacity: root.fullScreenVisual ? 0.88 : 0.35
         visible: root.visualizerMode === 5
     }
@@ -60,6 +85,9 @@ Window {
         magnitudes: AudioEngine.spectrum
         strength: root.visualStrength
         visualColor: root.visualColor
+        colorMode: root.colorMode
+        colorPalette: root.colorPalette
+        colorPhase: root.colorPhase
         opacity: root.fullScreenVisual ? 0.88 : 0.35
         visible: root.visualizerMode === 3
     }
@@ -69,6 +97,9 @@ Window {
         samples: AudioEngine.waveform
         strength: root.visualStrength
         visualColor: root.visualColor
+        colorMode: root.colorMode
+        colorPalette: root.colorPalette
+        colorPhase: root.colorPhase
         opacity: root.fullScreenVisual ? 0.88 : 0.35
         visible: root.visualizerMode === 2
     }
@@ -150,7 +181,13 @@ Window {
         fullScreenVisual: root.fullScreenVisual
         visualStrength: root.visualStrength
         visualColor: root.visualColor
+        colorMode: root.colorMode
+        colorPalette: root.colorPalette
+        colorSpeed: root.colorSpeed
         onColorSelected: function(color) { root.visualColor = color }
+        onColorModeSelected: function(mode) { root.colorMode = mode }
+        onPaletteSelected: function(palette) { root.colorPalette = palette }
+        onColorSpeedChanged: function(value) { root.colorSpeed = value }
         onModeSelected: function(mode) { root.visualizerMode = mode }
         onFullScreenToggled: function(enabled) { root.fullScreenVisual = enabled }
         onStrengthChanged: function(value) { root.visualStrength = value }
@@ -195,8 +232,6 @@ Window {
             if (!drop.hasUrls || drop.urls.length === 0)
                 return
 
-            // Load audio first so companion files override its embedded art/lyrics
-            // regardless of the order in which the desktop supplies dropped URLs.
             for (let i = 0; i < drop.urls.length; ++i) {
                 const path = drop.urls[i].toString().toLowerCase()
                 if (path.endsWith(".mp3") || path.endsWith(".flac") || path.endsWith(".wav") ||
