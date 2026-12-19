@@ -35,4 +35,5 @@ Item {
     }
     onMagnitudesChanged: canvas.requestPaint()
     onStrengthChanged: canvas.requestPaint()
+    onVisualColorChanged: canvas.requestPaint()
 }
