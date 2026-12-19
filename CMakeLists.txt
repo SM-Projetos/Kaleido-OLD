@@ -61,7 +61,7 @@ qt_add_executable(AudioEngineTest
     src/audio/AudioSpectrumAnalyzer.cpp
 )
 target_include_directories(AudioEngineTest PRIVATE src)
-target_link_libraries(AudioEngineTest PRIVATE Qt6::Test Qt6::Multimedia TagLib::tag)
+target_link_libraries(AudioEngineTest PRIVATE Qt6::Test Qt6::Multimedia PkgConfig::TAGLIB)
 target_compile_options(AudioEngineTest PRIVATE
     $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall>
     $<$<CXX_COMPILER_ID:GNU,Clang>:-Wextra>
