@@ -21,6 +21,7 @@ Window {
     SpectrumVisualizer {
         anchors.fill: parent
         magnitudes: AudioEngine.spectrum
+        strength: root.visualStrength
         opacity: root.visualizerMode === 0 ? (root.fullScreenVisual ? 0.88 : 0.28) : 0
         visible: root.visualizerMode === 0
     }
