@@ -2,7 +2,7 @@
 
 Kaleido is a minimalist, audio-reactive visualizer for creating music videos from local audio files. It is designed to be captured by external recording software, with album artwork and scrolling synchronized lyrics alongside the spectrum visualization.
 
-> **Development status:** early development. Automated Linux CI builds the project, smoke-tests QML startup, and runs unit tests. The initial desktop test on CachyOS confirmed the minimalist presentation, spectrum animation, and keyboard shortcuts. Artwork and lyrics layout/sync are under implementation and require desktop validation.
+> **Development status:** early development. Automated Linux CI builds the project, smoke-tests QML startup, and runs unit tests. Desktop validation on CachyOS/KDE remains required for the current visualizer and window-management changes.
 
 ## Features
 
@@ -15,9 +15,10 @@ Kaleido is a minimalist, audio-reactive visualizer for creating music videos fro
 - LRC timestamps synchronize the active line with playback; the lyric list scrolls to keep the current line near the center.
 - Render 48 logarithmically spaced frequency bands in Qt Quick.
 - Switch between vertical bars, circular spectrum, waveform, Organic Flow, Liquid Pulse, and Particle Ribbons, each with a distinct audio-reactive rendering.
-- Choose solid color presets (blue, red, white, green, yellow, violet, cyan) shared by the current visualizers.
-- Use a separate non-modal settings window; changes are reflected immediately while audio plays. RGB cycling, custom gradients, and simultaneous multicolor palettes remain planned next stages.
-- Frameless window, initially sized to Full HD 1920×1080 (16:9).
+- Choose a shared solid color, smoothly animated RGB cycling, multi-stop gradients, or simultaneous multicolor palettes across all six visualizers.
+- Adjust RGB cycling speed and select preset color palettes; changes are reflected immediately.
+- Open a separate, non-modal settings window; changes are applied immediately while audio plays.
+- The main application window opens at a fixed **1920 × 1080 pixels (Full HD, 16:9)** size. It is not resizable to HD or other dimensions.
 - Invisible keyboard shortcuts:
   - **Space** — toggle playback and pause.
   - **Right Arrow** — seek forward 5 seconds.
@@ -37,26 +38,22 @@ The visual composition excludes conventional playback controls, track metadata, 
 - CMake 3.21 or newer
 - Qt Test
 
-Audio analysis uses `QMediaPlayer`, `QAudioOutput`, and `QAudioBufferOutput`. Qt's `QAudioBufferOutput` requires Qt 6.8+ and the FFmpeg multimedia backend. File support and embedded cover extraction depend on Qt Multimedia's configured backend and codecs. TagLib reads common audio tag containers; lyric tags vary by file format and tagging software.
+Audio analysis uses QMediaPlayer, QAudioOutput, and QAudioBufferOutput. Qt's QAudioBufferOutput requires Qt 6.8+ and the FFmpeg multimedia backend. File support and embedded cover extraction depend on Qt Multimedia's configured backend and codecs. TagLib reads common audio tag containers; lyric tags vary by file format and tagging software.
 
 ## Build on Arch Linux / CachyOS
 
 Install dependencies:
 
-```bash
-sudo pacman -S --needed base-devel cmake qt6-base qt6-declarative qt6-multimedia taglib
-```
+    sudo pacman -S --needed base-devel cmake qt6-base qt6-declarative qt6-multimedia taglib
 
 Clone and build:
 
-```bash
-git clone https://github.com/SM-Projetos/Kaleido.git
-cd Kaleido
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
-cmake --build build --parallel
-ctest --test-dir build --output-on-failure
-./build/kaleido-player
-```
+    git clone https://github.com/SM-Projetos/Kaleido.git
+    cd Kaleido
+    cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+    cmake --build build --parallel
+    ctest --test-dir build --output-on-failure
+    ./build/kaleido-player
 
 ## Drag-and-drop input
 
@@ -70,7 +67,8 @@ You can drop multiple assets in one action. Each recognized file updates its cor
 
 - The current lyric synchronizer uses timestamps in LRC-style text. Untimed embedded lyrics and TXT files are displayed as text without active-line timing.
 - Embedded cover extraction depends on Qt Multimedia's metadata backend; a separate image file is a reliable manual override.
-- The window opens at 1920×1080 (16:9), but the desktop window manager can resize or maximize it.
+- Qt window dimensions are expressed in device-independent pixels. On desktops using display scaling other than 100%, the physical pixel footprint can differ even though the application window's logical size remains 1920 × 1080.
+- The fixed-size window requires a display/compositor workspace capable of accommodating 1920 × 1080 logical pixels.
 - Backend codec support and actual capture workflow need validation on the target desktop.
 - Video recording is performed by external capture software; built-in recording is not in scope.
 
@@ -84,6 +82,6 @@ You can drop multiple assets in one action. Each recognized file updates its cor
 
 ## License
 
-Kaleido is distributed under the **GNU General Public License v3.0 only**. See [LICENSE](LICENSE).
+Kaleido is distributed under the **GNU General Public License v3.0 only**. See LICENSE.
 
 Copyright (C) 2026 SM-Projetos.
