@@ -67,8 +67,7 @@ You can drop multiple assets in one action. Each recognized file updates its cor
 
 - The current lyric synchronizer uses timestamps in LRC-style text. Untimed embedded lyrics and TXT files are displayed as text without active-line timing.
 - Embedded cover extraction depends on Qt Multimedia's metadata backend; a separate image file is a reliable manual override.
-- Qt window dimensions are expressed in device-independent pixels. On desktops using display scaling other than 100%, the physical pixel footprint can differ even though the application window's logical size remains 1920 × 1080.
-- The fixed-size window requires a display/compositor workspace capable of accommodating 1920 × 1080 logical pixels.
+- The main window converts the 1920 × 1080 physical-pixel target to Qt device-independent coordinates using the active screen's device-pixel ratio, then locks both minimum and maximum dimensions. The compositor must honor the requested fixed window geometry.
 - Backend codec support and actual capture workflow need validation on the target desktop.
 - Video recording is performed by external capture software; built-in recording is not in scope.
 
