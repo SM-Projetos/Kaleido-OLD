@@ -1,8 +1,20 @@
 #version 440
 layout(location=0) in vec2 qt_TexCoord0;
 layout(location=0) out vec4 fragColor;
-uniform float phase, strength, bass, mids, highs;
-uniform vec4 colorA, colorB, colorC;
+
+layout(std140, binding = 0) uniform buf {
+    mat4 qt_Matrix;
+    float qt_Opacity;
+    float bass;
+    float mids;
+    float highs;
+    float phase;
+    float strength;
+    vec4 colorA;
+    vec4 colorB;
+    vec4 colorC;
+};
+
 void main(){
  vec2 uv=qt_TexCoord0; float x=uv.x*6.28318,y=uv.y-0.5;
  float wave=sin(x*1.8+phase*3.0)*0.10+sin(x*4.2-phase*1.7)*0.045+(mids-0.15)*0.12*strength;
