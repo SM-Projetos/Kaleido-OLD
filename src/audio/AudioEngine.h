@@ -10,6 +10,8 @@
 #include <QUrl>
 #include <QVariant>
 #include <QVector>
+#include <QString>
+#include <QImage>
 
 class AudioEngine : public QObject
 {
@@ -18,6 +20,9 @@ class AudioEngine : public QObject
     Q_PROPERTY(qint64 duration READ duration NOTIFY durationChanged)
     Q_PROPERTY(qint64 position READ position NOTIFY positionChanged)
     Q_PROPERTY(QVariantList spectrum READ spectrum NOTIFY spectrumChanged)
+    Q_PROPERTY(QString coverData READ coverData NOTIFY coverChanged)
+    Q_PROPERTY(QVariantList lyricLines READ lyricLines NOTIFY lyricsChanged)
+    Q_PROPERTY(int currentLyricIndex READ currentLyricIndex NOTIFY currentLyricChanged)
 
 public:
     explicit AudioEngine(QObject *parent = nullptr);
@@ -26,11 +31,16 @@ public:
     qint64 duration() const;
     qint64 position() const;
     QVariantList spectrum() const;
+    QString coverData() const;
+    QVariantList lyricLines() const;
+    int currentLyricIndex() const;
 
     static qint64 clampPosition(qint64 current, qint64 delta, qint64 duration);
 
 public slots:
     void load(const QUrl &url);
+    void loadCover(const QUrl &url);
+    void loadLyrics(const QUrl &url);
     void togglePlayback();
     void seekBy(qint64 milliseconds);
 
@@ -39,16 +49,28 @@ signals:
     void durationChanged();
     void positionChanged();
     void spectrumChanged();
+    void coverChanged();
+    void lyricsChanged();
+    void currentLyricChanged();
     void errorOccurred(const QString &message);
 
 private slots:
     void processBuffer(const QAudioBuffer &buffer);
+    void refreshEmbeddedCover();
+    void updateCurrentLyric();
 
 private:
+    void setCoverImage(const QImage &image);
+    void setLyricsText(const QString &text);
+
     QMediaPlayer m_player;
     QAudioOutput m_audioOutput;
     QAudioBufferOutput m_bufferOutput;
     QVector<float> m_spectrum = QVector<float>(AudioSpectrumAnalyzer::BandCount, 0.0f);
     QVector<float> m_sampleWindow;
     qint64 m_pendingSeek = 0;
+    QString m_coverData;
+    QVariantList m_lyricLines;
+    QVector<qint64> m_lyricTimestamps;
+    int m_currentLyricIndex = -1;
 };
