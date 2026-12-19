@@ -9,6 +9,8 @@ Kaleido é uma ferramenta visual minimalista para criar e gravar vídeos musicai
 
 ## Requisitos-base
 
+- A janela principal deve abrir e permanecer em **1920 × 1080 pixels físicos (Full HD, 16:9)**. A implementação converte o alvo para coordenadas Qt com base no device-pixel ratio da tela e fixa dimensões mínimas e máximas iguais, sem permitir redimensionamento para HD ou outra resolução.
+
 - Qt 6.8 ou superior, C++17, Qt Quick/QML, Qt Multimedia, CMake e Qt Test.
 - Reprodução de arquivos locais por arrastar e soltar; um novo arquivo substitui o atual e inicia a reprodução.
 - O sinal decodificado alimenta análise FFT real; não usar aleatoriedade ou animação temporal como substituto de resposta ao áudio.
